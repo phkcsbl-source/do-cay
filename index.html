@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14532d">
+<meta name="robots" content="noindex">
+<title>Đo cây</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,Roboto,Arial,sans-serif;background:#f3f5f1;color:#17211a;touch-action:manipulation}
+button,input{font:inherit;color:inherit}
+button{border:0;border-radius:10px;background:#fff;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:focus-visible,input:focus-visible{outline:3px solid #1d4ed8;outline-offset:1px}
+#app{height:100vh;height:100dvh;max-width:480px;margin:auto;display:flex;flex-direction:column;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px calc(8px + env(safe-area-inset-bottom))}
+#loi{background:#b91c1c;color:#fff;padding:8px 10px;border-radius:8px;font-size:15px}
+#dau{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:6px}
+#dau button{background:#14532d;color:#fff;padding:6px 4px;min-height:58px;min-width:0}
+#dau small{display:block;font-size:13px}
+#dau b{display:block;font-size:24px;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gui{padding:0 12px!important;font-weight:600}
+#o{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#o button{border:3px solid #cbd5c8;text-align:left;padding:6px 12px;min-height:78px}
+#o button.on{border-color:#15803d}
+#o small{font-size:15px;color:#46554a}
+#o b{display:block;font-size:36px;line-height:1.1;min-height:40px;font-variant-numeric:tabular-nums}
+#tin{min-height:24px;font-size:16px;font-weight:600;text-align:center;color:#14532d}
+#tin.canh{color:#b45309}
+#ds{flex:1;min-height:40px;overflow:auto;display:flex;flex-direction:column;gap:4px}
+#ds button{flex:none;display:grid;grid-template-columns:1fr 1.2fr 1.2fr 1fr;padding:9px 12px;text-align:left;font-size:17px;font-variant-numeric:tabular-nums}
+#ds button.sua{outline:3px solid #b45309;outline-offset:-3px}
+#ds p{margin:8px;text-align:center;color:#46554a}
+#phu{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#phu button{min-height:48px;font-weight:600;border:1px solid #b9c5b6}
+#phim{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#phim button{height:clamp(44px,7.6vh,62px);font-size:27px;font-weight:600}
+#phim button:active,#phu button:active{background:#d9e7d6}
+#luu{min-height:62px;font-size:23px;font-weight:700;background:#15803d;color:#fff}
+#luu.canh{background:#b45309}
+dialog{border:0;border-radius:14px;padding:16px;width:min(92vw,420px);max-height:86vh;overflow:auto}
+dialog::backdrop{background:#0008}
+dialog h2{margin:0 0 6px;font-size:21px}
+dialog p{margin:0 0 10px;font-size:16px;color:#46554a}
+dialog input{width:100%;font-size:22px;padding:10px;border:2px solid #9aa996;border-radius:10px;background:#fff}
+dialog .chinh{width:100%;min-height:54px;margin-top:10px;background:#15803d;color:#fff;font-weight:700;font-size:19px}
+dialog .nhe{width:100%;min-height:48px;margin-top:8px;background:#e7ece4;font-weight:600}
+dialog .do{width:100%;min-height:48px;margin-top:18px;background:#fff;color:#b91c1c;border:1px solid #b91c1c;font-weight:600}
+#chon{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+#chon button{background:#e7ece4;padding:10px 4px;min-height:56px;font-size:20px;font-weight:700;overflow-wrap:anywhere}
+#chon button.on{background:#14532d;color:#fff}
+#chon small{display:block;font-size:13px;font-weight:400}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="loi" hidden></div>
+  <div id="dau">
+    <button id="bLo"><small>Lô</small><b id="vLo">Chọn</b></button>
+    <button id="bHang"><small>Hàng</small><b id="vHang">–</b></button>
+    <button id="bCay"><small>Cây</small><b id="vCay">–</b></button>
+    <button id="gui">Gửi</button>
+  </div>
+  <div id="o">
+    <button id="oD"><small>D (cm)</small><b id="vD"></b></button>
+    <button id="oH"><small>H (m)</small><b id="vH"></b></button>
+  </div>
+  <div id="tin" role="status"></div>
+  <div id="ds"></div>
+  <div id="phu"><button id="bBo">Không có cây</button><button id="bHet">Hết hàng</button></div>
+  <div id="phim"></div>
+  <button id="luu">Tiếp: H</button>
+</div>
+<dialog id="hop">
+  <h2 id="hT"></h2><p id="hP"></p>
+  <div id="chon"></div>
+  <form id="hF"><input id="hI" autocomplete="off" aria-labelledby="hT"><button class="chinh" id="hOk"></button></form>
+  <div id="hNut"></div>
+  <button class="nhe" id="hDong">Đóng</button>
+</dialog>
+<script>
+'use strict';
+const $=i=>document.getElementById(i), KHOA='do-cay-v1';
+const MIN_D=5,MAX_D=70,MAX_H=15,CUT=2;
+// db.lo[tên lô][số hàng] = {n: cây kế tiếp, t: {số cây: [D,H]}}
+let db={lo:{},cur:{lo:null,hang:1}}, d='',h='',o='D',sua=null,xacNhan=false,hOK=null;
+
+function baoLoi(s){$('loi').textContent=s;$('loi').hidden=false}
+function luuMay(){
+  try{localStorage.setItem(KHOA,JSON.stringify(db));return true}
+  catch(e){baoLoi('MÁY KHÔNG LƯU ĐƯỢC. Dừng nhập, bấm Gửi để giữ số liệu.');return false}
+}
+try{
+  const s=localStorage.getItem(KHOA);
+  if(s){const x=JSON.parse(s);if(x&&x.lo&&x.cur)db=x}
+}catch(e){baoLoi('Không đọc được bộ nhớ của máy. Đừng nhập, hãy báo lại.')}
+
+const so=s=>s===''?null:Number(s.replace(',','.'));
+const vn=x=>x==null?'–':String(x).replace('.',',');
+const dem=l=>Object.values(db.lo[l]).reduce((a,r)=>a+Object.keys(r.t).length,0);
+const xep=(a,b)=>String(a).localeCompare(String(b),'vi',{numeric:true});
+function hang(){
+  const L=db.lo[db.cur.lo];if(!L)return null;
+  return L[db.cur.hang]||(L[db.cur.hang]={n:1,t:{}});
+}
+function tin(s,canh){$('tin').textContent=s||'';$('tin').className=canh?'canh':''}
+function xoaO(){d='';h='';o='D';sua=null;xacNhan=false}
+function dangDo(){
+  if(d!==''||h!==''){tin(sua!=null?'Đang sửa cây '+sua+', bấm Lưu trước':'Cây này chưa lưu, bấm Lưu hoặc xóa số',true);return true}
+  return false;
+}
+function ve(){
+  const r=hang();
+  $('vLo').textContent=db.cur.lo||'Chọn';
+  $('vHang').textContent=r?db.cur.hang:'–';
+  $('vCay').textContent=r?(sua??r.n):'–';
+  $('vD').textContent=d;$('vH').textContent=h;
+  $('oD').className=o==='D'?'on':'';$('oH').className=o==='H'?'on':'';
+  $('luu').textContent=xacNhan?'Đúng rồi, vẫn lưu':o==='D'&&h===''?'Tiếp: H':sua!=null?'Lưu sửa cây '+sua:'Lưu, sang cây kế';
+  $('luu').className=xacNhan?'canh':'';
+  $('bBo').textContent=sua!=null?'Xóa cây '+sua:'Không có cây';
+  $('bHet').textContent=sua!=null?'Thôi, không sửa':'Hết hàng';
+  const ds=$('ds');ds.replaceChildren();
+  const ks=r?Object.keys(r.t).map(Number).sort((a,b)=>b-a):[];
+  if(!ks.length){const p=document.createElement('p');p.textContent=r?'Hàng này chưa có cây nào':'Bấm ô Lô để bắt đầu';ds.append(p)}
+  for(const k of ks){
+    const b=document.createElement('button'),[x,y]=r.t[k];
+    for(const s of ['Cây '+k,'D '+vn(x),'H '+vn(y),y<CUT?'Cụt đọt':'Sửa']){const e=document.createElement('span');e.textContent=s;b.append(e)}
+    if(k===sua)b.className='sua';
+    b.onclick=()=>{if(sua==null&&dangDo())return;sua=k;d=x==null?'':vn(x);h=vn(y);o='D';xacNhan=false;tin('Đang sửa cây '+k);ve()};
+    ds.append(b);
+  }
+}
+function phim(c){
+  if(!db.cur.lo){tin('Chọn lô trước',true);return}
+  xacNhan=false;
+  let v=o==='D'?d:h;
+  if(c==='⌫')v=v.slice(0,-1);
+  else if(c===','){if(v.includes(','))return;v=(v||'0')+','}
+  else{if(v.replace(',','').length>=4||/,\d\d$/.test(v))return;v=v==='0'?c:v+c}
+  if(o==='D')d=v;else h=v;
+  tin('');ve();
+}
+function luu(){
+  const r=hang();if(!r){tin('Chọn lô trước',true);return}
+  if(o==='D'&&h===''){o='H';ve();return}
+  const x=so(d),y=so(h);
+  if(!y){o='H';tin('Chưa có H',true);ve();return}
+  if(!x&&!(y<CUT)){o='D';tin('Chưa có D',true);ve();return}
+  if(!xacNhan){
+    const l=[];
+    if(x&&(x<MIN_D||x>MAX_D))l.push('D = '+vn(x)+' cm');
+    if(y>MAX_H)l.push('H = '+vn(y)+' m');
+    if(l.length){xacNhan=true;tin('Xem lại: '+l.join(', ')+'. Có đúng không?',true);ve();return}
+  }
+  const k=sua??r.n,cu=r.t[k];
+  r.t[k]=[x||null,y];
+  const n=r.n;
+  if(sua==null){r.n++;while(r.t[r.n])r.n++}
+  if(!luuMay()){if(cu)r.t[k]=cu;else delete r.t[k];r.n=n;return}
+  xoaO();tin('Đã lưu cây '+k+(y<CUT?' (cụt đọt)':''));ve();$('ds').scrollTop=0;
+  if(navigator.vibrate)navigator.vibrate(30);
+}
+for(const c of ['1','2','3','4','5','6','7','8','9',',','0','⌫']){
+  const b=document.createElement('button');b.textContent=c;if(c==='⌫')b.setAttribute('aria-label','Xóa số');b.onclick=()=>phim(c);$('phim').append(b);
+}
+addEventListener('keydown',e=>{
+  if($('hop').open||e.ctrlKey||e.metaKey)return;
+  if(/^\d$/.test(e.key))phim(e.key);else if(e.key===','||e.key==='.')phim(',');
+  else if(e.key==='Backspace')phim('⌫');else if(e.key==='Enter'){e.preventDefault();luu()}
+});
+$('oD').onclick=()=>{o='D';ve()};$('oH').onclick=()=>{o='H';ve()};$('luu').onclick=luu;
+$('bBo').onclick=()=>{
+  const r=hang();if(!r){tin('Chọn lô trước',true);return}
+  if(sua!=null){
+    const k=sua;hoi('Xóa cây '+k+'?','Số đo của cây này sẽ mất.','Xóa cây '+k,()=>{delete r.t[k];luuMay();xoaO();tin('Đã xóa cây '+k);ve();return true});return;
+  }
+  if(dangDo())return;
+  const k=r.n;r.n++;while(r.t[r.n])r.n++;luuMay();tin('Bỏ qua cây '+k);ve();
+};
+function sangHang(n){
+  db.cur.hang=n;const r=hang(),c=Object.keys(r.t).length;luuMay();xoaO();
+  tin('Hàng '+n+(c?': đã có '+c+' cây, ghi tiếp':''));ve();
+}
+$('bHet').onclick=()=>{
+  if(!db.cur.lo){tin('Chọn lô trước',true);return}
+  if(sua!=null){xoaO();tin('');ve();return}
+  if(dangDo())return;
+  sangHang(db.cur.hang+1);
+};
+
+function moHop(t,p,{chon=[],nhap=null,ok='',xong=null,nut=[]}){
+  $('hT').textContent=t;$('hP').textContent=p;$('chon').replaceChildren();$('hNut').replaceChildren();
+  for(const c of chon){
+    const b=document.createElement('button');b.textContent=c.t;if(c.on)b.className='on';
+    const s=document.createElement('small');s.textContent=c.s;b.append(s);b.onclick=()=>{$('hop').close();c.f()};$('chon').append(b);
+  }
+  $('hI').hidden=!nhap;$('hI').value='';$('hOk').hidden=!ok;$('hOk').textContent=ok;
+  if(nhap){$('hI').placeholder=nhap.goi;$('hI').inputMode=nhap.so?'numeric':'text'}
+  hOK=xong;
+  for(const c of nut){const b=document.createElement('button');b.className=c.c;b.textContent=c.t;b.onclick=c.f;$('hNut').append(b)}
+  if(!$('hop').open)$('hop').showModal();
+  if(document.activeElement===$('hI'))$('hI').blur();
+}
+$('hF').onsubmit=e=>{e.preventDefault();if(hOK&&hOK($('hI').value.trim()))$('hop').close()};
+$('hDong').onclick=()=>$('hop').close();
+function hoi(t,p,ok,f){moHop(t,p,{ok,xong:f})}
+const nguyen=s=>/^\d{1,3}$/.test(s)&&+s>0?+s:null;
+
+$('bLo').onclick=()=>{
+  if(dangDo())return;
+  const ls=Object.keys(db.lo).sort(xep);
+  moHop('Chọn lô',ls.length?'Bấm vào lô đang đo.':'Gõ tên các lô một lần, cách nhau bằng dấu phẩy. Ví dụ: 80, 81, E18',{
+    chon:ls.map(l=>({t:l,s:dem(l)+' cây',on:l===db.cur.lo,f:()=>{
+      const hs=Object.keys(db.lo[l]).map(Number).filter(k=>Object.keys(db.lo[l][k].t).length);
+      db.cur.lo=l;sangHang(hs.length?Math.max(...hs):1);tin('Lô '+l+', hàng '+db.cur.hang);
+    }})),
+    nhap:{goi:'Tên lô mới'},ok:'Thêm lô',
+    xong:v=>{
+      const m=[...new Set(v.split(/[,;\n]/).map(s=>s.trim().toUpperCase()).filter(Boolean))];if(!m.length)return false;
+      for(const l of m)if(!Object.hasOwn(db.lo,l))db.lo[l]={};
+      if(m.length===1){db.cur.lo=m[0];sangHang(1);return true}
+      luuMay();$('bLo').onclick();return false;
+    }});
+};
+$('bHang').onclick=()=>{
+  if(!db.cur.lo){$('bLo').onclick();return}
+  if(dangDo())return;
+  const L=db.lo[db.cur.lo];
+  const hs=Object.keys(L).map(Number).filter(k=>Object.keys(L[k].t).length).sort((a,b)=>a-b);
+  moHop('Hàng của lô '+db.cur.lo,hs.length?'Bấm hàng cũ để xem, sửa, hoặc gõ số hàng khác.':'Gõ số hàng muốn đo.',{
+    chon:hs.map(k=>({t:k,s:Object.keys(L[k].t).length+' cây',on:k===db.cur.hang,f:()=>sangHang(k)})),
+    nhap:{goi:'Số hàng',so:1},ok:'Đến hàng này',xong:v=>{const n=nguyen(v);if(!n)return false;sangHang(n);return true}});
+};
+$('bCay').onclick=()=>{
+  if(!db.cur.lo){$('bLo').onclick();return}
+  if(dangDo())return;
+  moHop('Đến cây số','Dùng khi muốn nhảy tới một số cây khác trong hàng.',{nhap:{goi:'Số cây',so:1},ok:'Đến cây này',xong:v=>{
+    const n=nguyen(v),r=hang();if(!n)return false;
+    if(r.t[n]){sua=n;d=r.t[n][0]==null?'':vn(r.t[n][0]);h=vn(r.t[n][1]);o='D';tin('Cây '+n+' đã có, đang sửa')}
+    else{r.n=n;luuMay();tin('Cây '+n)}
+    ve();return true}});
+};
+
+function dong(){
+  const a=[];
+  for(const l of Object.keys(db.lo).sort(xep))for(const g of Object.keys(db.lo[l]).map(Number).sort((x,y)=>x-y)){
+    const t=db.lo[l][g].t;for(const c of Object.keys(t).map(Number).sort((x,y)=>x-y))a.push([l,g,c,t[c][0]==null?'':vn(t[c][0]),vn(t[c][1])]);
+  }
+  return a;
+}
+function tep(){
+  const q=s=>/[";\n]/.test(s)?'"'+String(s).replace(/"/g,'""')+'"':s;
+  const t=new Date(),p=x=>String(x).padStart(2,'0');
+  const ten='do_cay_'+t.getFullYear()+p(t.getMonth()+1)+p(t.getDate())+'_'+p(t.getHours())+p(t.getMinutes())+'.csv';
+  return new File(['\ufeff'+dong().map(r=>r.map(q).join(';')).join('\r\n')+'\r\n'],ten,{type:'text/csv'});
+}
+function taiVe(f){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+$('gui').onclick=()=>{
+  const n=dong().length;
+  if(!n){tin('Chưa có cây nào để gửi',true);return}
+  const nut=[{c:'chinh',t:'Gửi file (Zalo, Drive…)',f:async()=>{
+      const f=tep();
+      if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:f.name})}catch(e){if(e.name!=='AbortError')taiVe(f)}}
+      else taiVe(f);
+    }},{c:'nhe',t:'Lưu file vào máy',f:()=>taiVe(tep())}];
+  const l=db.cur.lo;
+  if(l&&dem(l))nut.push({c:'do',t:'Xóa số liệu lô '+l+' trên máy',f:()=>hoi('Xóa '+dem(l)+' cây của lô '+l+'?','Chỉ xóa khi file đã vào máy tính. Xóa rồi không lấy lại được. Gõ lại tên lô để xóa.','Xóa hẳn',null)||xoaLo(l)});
+  moHop('Gửi số liệu',n+' cây trong máy này. File gồm tất cả các lô, gửi nhiều lần cũng được.',{nut});
+};
+function xoaLo(l){
+  $('hI').hidden=false;$('hI').placeholder='Gõ '+l;$('hI').inputMode='text';
+  hOK=v=>{if(v.toUpperCase()!==l)return false;db.lo[l]={};db.cur.hang=1;luuMay();xoaO();tin('Đã xóa số liệu lô '+l);ve();return true};
+}
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{if(!$('tin').textContent)tin('Sẵn sàng dùng không cần mạng')}).catch(()=>tin('Chưa dùng được khi mất mạng, mở lại lúc có mạng',true));
+ve();
+</script>
+</body>
+</html>
