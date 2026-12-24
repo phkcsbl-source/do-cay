@@ -17,36 +17,53 @@ body{font-family:system-ui,-apple-system,Roboto,Arial,sans-serif;background:#f3f
 button,input{font:inherit;color:inherit}
 button{border:0;border-radius:10px;background:#fff;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 button:focus-visible,input:focus-visible{outline:3px solid #1d4ed8;outline-offset:1px}
-#app{height:100vh;height:100dvh;max-width:480px;margin:auto;display:flex;flex-direction:column;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px calc(8px + env(safe-area-inset-bottom))}
-#loi{background:#b91c1c;color:#fff;padding:8px 10px;border-radius:8px;font-size:15px}
-#dau{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px}
-#dau button{background:#14532d;color:#fff;padding:5px 4px;min-height:52px;min-width:0}
-#dau small{display:block;font-size:13px}
-#dau b{display:block;font-size:24px;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#viec{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
-#viec button{min-height:46px;font-weight:700;border:1px solid #14532d;color:#14532d;line-height:1.15}
-#viec #gui{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
-#viec small{display:block;font-size:12px;font-weight:400}
-#o{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#o button{border:3px solid #cbd5c8;text-align:left;padding:4px 12px;min-height:66px}
+.man{height:100vh;height:100dvh;max-width:480px;margin:auto;display:flex;flex-direction:column;gap:6px;padding:calc(6px + env(safe-area-inset-top)) 10px calc(6px + env(safe-area-inset-bottom))}
+#loi{background:#b91c1c;color:#fff;padding:8px 10px;font-size:15px}
+.tren{display:flex;gap:6px;align-items:center}
+.tren button{min-height:42px;padding:0 12px;font-size:16px;font-weight:700;background:#dcefdc;color:#14532d;white-space:nowrap}
+.tren .giua{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:18px;font-weight:700;text-align:center;color:#14532d}
+.tren button.giua{background:#14532d;color:#fff}
+#mChu{gap:10px;padding-left:14px;padding-right:14px;overflow:auto}
+#mChu .tren{justify-content:space-between;padding:8px 2px 0}
+#mChu .tren b{font-size:26px;color:#14532d}
+#mChu .tren span{font-size:16px;color:#46554a}
+.the{flex:none;text-align:left;padding:12px 16px;min-height:66px;border:1px solid #b9c5b6;border-radius:14px}
+.the b{display:block;font-size:20px;line-height:1.25}
+.the small{display:block;font-size:15px;color:#46554a}
+#cTiep{background:#14532d;border-color:#14532d;color:#fff;min-height:96px}
+#cTiep b{font-size:27px}
+#cTiep small{color:#dcefdc;font-size:17px}
+#gui{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+#gui small{color:#dbe6ff}
+#cSo{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:6px;align-items:center;font-size:16px;font-weight:600}
+#cSo button{min-height:48px;font-size:17px;font-weight:700;border:1px solid #b9c5b6}
+#cSo button[aria-pressed=true]{background:#dcefdc;border:2px solid #15803d;color:#14532d}
+#cKhac{margin-top:auto;min-height:46px;font-size:16px;font-weight:600;background:#e7ece4;flex:none}
+#tab{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+#tab button{min-height:44px;padding:2px 4px;min-width:0;background:#fff;color:#14532d;box-shadow:inset 0 0 0 2px #9aa996}
+#tab b{display:block;font-size:18px;line-height:1.15}
+#tab small{display:block;font-size:13px}
+#tab button.dang{background:#14532d;color:#fff;box-shadow:none}
+#o{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:6px}
+#o button{border:3px solid #cbd5c8;text-align:left;padding:3px 10px;min-height:58px;min-width:0}
 #o button.on{border-color:#15803d}
-#o small{font-size:15px;color:#46554a}
-#o b{display:block;font-size:32px;line-height:1.1;min-height:36px;font-variant-numeric:tabular-nums}
-#tin{flex:none;min-height:24px;font-size:16px;font-weight:600;text-align:center;color:#14532d}
-#tin.canh{color:#b45309}
-#ds{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:4px}
-#ds button{flex:none;display:grid;grid-template-columns:1fr 1.2fr 1.2fr 1fr;padding:9px 12px;text-align:left;font-size:17px;font-variant-numeric:tabular-nums}
-#ds button.sua{outline:3px solid #b45309;outline-offset:-3px}
-#ds p{margin:8px;text-align:center;color:#46554a}
+#o small{font-size:14px;color:#46554a}
+#o b{display:block;font-size:28px;line-height:1.1;min-height:31px;font-variant-numeric:tabular-nums}
+.tin{flex:none;min-height:22px;font-size:16px;line-height:1.3;font-weight:600;text-align:center;color:#14532d}
+.tin.canh{color:#b45309}
+#ds{flex:1;min-height:88px;overflow:auto;background:#fff;border-radius:10px}
+#ds button{width:100%;display:grid;grid-template-columns:1fr 1fr 1fr 1.1fr;align-items:center;height:29px;padding:0 12px;text-align:left;font-size:17px;font-variant-numeric:tabular-nums;border-radius:0;border-bottom:1px solid #dfe6dc}
+#ds button.sua{background:#ffe2b8}
+#ds p{margin:24px 8px;text-align:center;color:#46554a}
 #phu{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 #phu button{grid-column:span 2}
 #phu.sua .loai{grid-column:span 3}
 #phu .loai[aria-pressed=true]{background:#b45309;border-color:#b45309;color:#fff}
-#phu button{min-height:44px;padding:2px 4px;font-size:15px;line-height:1.15;font-weight:600;border:1px solid #b9c5b6}
+#phu button{min-height:40px;padding:2px 4px;font-size:15px;line-height:1.15;font-weight:600;border:1px solid #b9c5b6}
 #phim{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-#phim button{height:clamp(40px,7vh,60px);font-size:27px;font-weight:600}
+#phim button{height:clamp(34px,6.6vh,60px);font-size:27px;font-weight:600}
 #phim button:active,#phu button:active{background:#d9e7d6}
-#luu{min-height:56px;font-size:23px;font-weight:700;background:#15803d;color:#fff}
+#luu{flex:none;min-height:50px;font-size:22px;font-weight:700;background:#15803d;color:#fff}
 #luu.canh{background:#b45309}
 dialog{border:0;border-radius:14px;padding:16px;width:min(92vw,420px);max-height:86vh;overflow:auto}
 dialog::backdrop{background:#0008}
@@ -64,14 +81,19 @@ dialog .do{width:100%;min-height:48px;margin-top:18px;background:#fff;color:#b91
 #hO label{font-size:15px;color:#46554a}
 #chon .ke{grid-column:1/-1;background:#15803d;color:#fff}
 #chon .dam{background:#14532d;color:#fff}
-#viec #bSua{background:#b45309;border-color:#b45309;color:#fff}
 #phu #bHuong{background:#dcefdc;border-color:#15803d;color:#14532d;font-weight:700}
 dialog .vua{width:100%;min-height:48px;margin-top:8px;background:#dcefdc;color:#14532d;border:1px solid #15803d;font-weight:700}
 #hVe{position:sticky;top:-16px;z-index:2;display:flex;gap:8px;margin:-16px -16px 10px;padding:10px 16px;background:#fff;border-bottom:1px solid #cbd5c8}
 #hVe[hidden]{display:none}
 #hVe button{flex:1;min-height:46px;background:#e7ece4;font-size:16px;font-weight:700}
 #hVe #hLai{background:#14532d;color:#fff}
-#bang{max-height:31vh;overflow:auto}
+#bang{flex:1;min-height:0;overflow:auto;background:#fff;border-radius:10px}
+#bang tr.la td{background:#ffe2b8}
+#xChon{display:grid;grid-template-columns:1fr 1.6fr;gap:6px}
+#xLa{text-align:left;padding:8px 12px;font-size:16px;font-weight:600;background:#ffe2b8;color:#7a3d06}
+#xDuoi{display:grid;grid-template-columns:1.1fr 1fr;gap:6px}
+#xDuoi button{min-height:50px;font-size:17px;font-weight:700;border:1px solid #15803d;color:#14532d}
+#xDuoi #xLuu{background:#15803d;color:#fff;font-size:20px}
 #bang table{width:100%;border-collapse:collapse}
 #bang th{position:sticky;top:0;z-index:1;background:#14532d;color:#fff;font-size:16px;padding:8px 4px}
 #bang td{border-bottom:1px solid #cbd5c8;padding:3px}
@@ -83,55 +105,59 @@ dialog .vua{width:100%;min-height:48px;margin-top:8px;background:#dcefdc;color:#
 #bang select.doi{border:2px solid #1d4ed8;font-weight:700}
 #bang select.xem{background:#ffe2b8;border:2px solid #b45309}
 #bang td button{width:100%;min-height:42px;background:#e7ece4;font-size:19px;font-weight:700}
-#bang input{padding:7px 4px;font-size:20px;text-align:center;border-width:1px;border-radius:6px}
+#bang input{width:100%;border:1px solid #9aa996;background:#fff;padding:7px 4px;font-size:20px;text-align:center;border-width:1px;border-radius:6px}
 #bang input.doi{border:2px solid #1d4ed8;font-weight:700}
 #bang input.xem{background:#ffe2b8;border:2px solid #b45309}
-#viec #bHai[aria-pressed=true]{background:#14532d;color:#fff}
-#dau button.cho{background:#fff;color:#14532d;box-shadow:inset 0 0 0 2px #9aa996}
-.hang2 #dau button.dang{background:#0369a1}
+.hang2 #tab button.dang{background:#0369a1}
 .hang2 #o button.on{border-color:#0369a1}
 .hang2 #luu:not(.canh){background:#0369a1}
-.hang3 #dau button.dang{background:#be185d}
+.hang3 #tab button.dang{background:#be185d}
 .hang3 #o button.on{border-color:#be185d}
 .hang3 #luu:not(.canh){background:#be185d}
-#dau.ba{grid-template-columns:.75fr 1fr 1fr 1fr}
-#dau.ba b{font-size:20px;line-height:1.3}
-#dau.ba small{font-size:12px;white-space:nowrap}
-#chon select{min-height:48px;min-width:0;width:100%;font:inherit;font-size:18px;font-weight:700;color:#14532d;background:#dcefdc;border:1px solid #15803d;border-radius:10px;padding:0 6px}
-#chon .don{grid-column:1/-1;min-height:44px;font-size:16px;background:#fff;color:#14532d;border:1px solid #15803d}
-#chon .rong{grid-column:span 2}
+#xChon select{min-height:48px;min-width:0;width:100%;font:inherit;font-size:18px;font-weight:700;color:#14532d;background:#dcefdc;border:1px solid #15803d;border-radius:10px;padding:0 6px}
+
 #chon small{display:block;font-size:13px;font-weight:400}
 </style>
 </head>
 <body>
-<div id="app">
-  <div id="loi" hidden></div>
-  <div id="dau">
-    <button id="bLo"><small>Lô</small><b id="vLo">Chọn</b></button>
-    <button id="bHang"><small id="nHang">Hàng</small><b id="vHang">–</b></button>
-    <button id="bCay"><small id="nCay">Cây</small><b id="vCay">–</b></button>
-    <button id="bBa" hidden><small id="nBa"></small><b id="vBa"></b></button>
-  </div>
-  <div id="viec">
-    <button id="bSua">Xem / Sửa</button>
-    <button id="bHai">Đo nhiều hàng</button>
-    <button id="gui">Gửi<small id="vGui"></small></button>
-  </div>
+<div id="loi" hidden></div>
+<section class="man" id="mChu">
+  <header class="tren"><b>Đo cây</b><span id="cTen"></span></header>
+  <button class="the" id="cTiep"><b id="cTiepT"></b><small id="cTiepS"></small></button>
+  <button class="the" id="cLo"><b>Chọn lô, hàng</b><small>Sang lô khác hoặc hàng khác</small></button>
+  <div id="cSo" role="group" aria-label="Đo mấy hàng cùng lúc"><span>Đo cùng lúc</span></div>
+  <button class="the" id="cXem"><b>Kiểm tra, sửa số</b><small id="cXemS"></small></button>
+  <button class="the" id="gui"><b>Gửi về Drive</b><small id="vGui"></small></button>
+  <div class="tin" id="cTin" role="status"></div>
+  <button id="cKhac">Cài đặt, file dự phòng</button>
+</section>
+<section class="man" id="mDo" hidden>
+  <header class="tren"><button class="lui">‹ Trang chủ</button><button class="giua" id="bHang"></button><button id="bBang">Bảng</button></header>
+  <div id="tab" hidden></div>
   <div id="o">
+    <button id="oC"><small>Cây số</small><b id="vCay"></b></button>
     <button id="oD"><small>Vanh (cm)</small><b id="vD"></b></button>
     <button id="oH"><small>H (m)</small><b id="vH"></b></button>
   </div>
-  <div id="tin" role="status"></div>
+  <div class="tin" id="tin" role="status"></div>
   <div id="ds"></div>
   <div id="phu"><button class="loai" id="bCut">Cụt đọt</button><button class="loai" id="bKho">Cây khô</button><button id="bBo"></button><button id="bHuong"></button><button id="bHet"></button></div>
   <div id="phim"></div>
-  <button id="luu">Tiếp: H</button>
-</div>
+  <button id="luu"></button>
+</section>
+<section class="man" id="mXem" hidden>
+  <header class="tren"><button class="lui">‹ Quay lại</button><span class="giua">Kiểm tra, sửa số</span><button id="xKhac">Khác</button></header>
+  <div id="xChon"></div>
+  <button id="xLa" hidden></button>
+  <div class="tin" id="xP" role="status"></div>
+  <div id="bang"></div>
+  <div id="xDuoi"><button id="xDon">Tăng / giảm số cây</button><button id="xLuu">Lưu</button></div>
+</section>
 <dialog id="hop">
   <div id="hVe" hidden><button id="hLai">‹ Quay lại</button></div>
   <h2 id="hT"></h2><p id="hP"></p>
   <div id="chon"></div>
-  <form id="hF"><div id="bang"></div><div id="hO"></div><input id="hI" autocomplete="off" aria-labelledby="hT"><button class="chinh" id="hOk"></button></form>
+  <form id="hF"><div id="hO"></div><input id="hI" autocomplete="off" aria-labelledby="hT"><button class="chinh" id="hOk"></button></form>
   <div id="hNut"></div>
   <button class="nhe" id="hDong">Đóng</button>
 </dialog>
@@ -140,7 +166,7 @@ dialog .vua{width:100%;min-height:48px;margin-top:8px;background:#dcefdc;color:#
 const $=i=>document.getElementById(i), KHOA='do-cay-v1';
 const MIN_V=15,MAX_V=220,MAX_H=15,CUT=2;
 // db.lo[tên lô][số hàng] = {n: cây kế tiếp, t: {số cây: [vanh,H,loại]}}; loại: 'C' cụt đọt, 'K' khô, không có là bình thường. Biến d và ô oD giữ vanh (cm); db.vanh=1: số đã là vanh
-let db={lo:{},cur:{lo:null,hang:1}}, d='',h='',loai='',o='D',sua=null,xacNhan=false,hOK=null,quay=null,nhay=false;
+let db={lo:{},cur:{lo:null,hang:1}}, d='',h='',loai='',o='D',sua=null,xacNhan=false,hOK=null,quay=null,nhay=false,cg='',man='chu'; // cg: số cây đang gõ ở ô Cây; man: màn hình đang mở
 // db.hai (đo 2, 3 hàng cùng lúc) = {hang:[a,b,c], k: ô đang ghi, tam: [số đang gõ dở của từng ô]}
 // Địa chỉ Apps Script nhận file (may-nhan/Code.gs). Để trống thì nút Gửi mở bảng chia sẻ của điện thoại.
 let GUI_URL='https://script.google.com/macros/s/AKfycbw7DD6wU9qzoogrI3uoX7bqvD3g2fqZhTo7OxU1p0wM_CbDFP_PJeHGLHKttd5tAU4/exec';
@@ -172,10 +198,24 @@ function hang(){
 // Số cây kế tiếp sau cây k theo hướng đang đi (db.lui: đi lùi 3, 2, 1). 0 nghĩa là đã tới đầu hàng.
 const huong=r=>r&&r.lui!=null?r.lui:!!db.lui;
 function ke(r,k){do{k+=huong(r)?-1:1}while(k>0&&r.t[k]);r.n=Math.max(k,0)}
-const hetCay=r=>{if(sua!=null||r.n>0)return false;tin('Đã tới cây 1. Bấm ô Hàng để đổi hàng',true);return true};
-function tin(s,canh){$('tin').textContent=s||'';$('tin').className=canh?'canh':''}
+const hetCay=r=>{if(sua!=null||r.n>0)return false;tin('Đã tới cây 1. Bấm ô Cây để gõ số khác, hoặc đổi hàng',true);return true};
+function tin(s,canh){for(const i of ['tin','cTin','xP']){$(i).textContent=s||'';$(i).className=canh?'tin canh':'tin'}}
+// Ba màn hình: chu (Trang chủ), do (Nhập số), xem (Kiểm tra). Mỗi lần vào thêm một bước lịch sử, để nút lùi của điện thoại về màn hình trước.
+function hien(m){man=m;$('mChu').hidden=m!=='chu';$('mDo').hidden=m!=='do';$('mXem').hidden=m!=='xem';tin('');ve()}
+function sang(m){if(man===m)return;history.pushState({man:m},'');hien(m)}
+function luiVe(){
+  if(man==='xem'&&conSua())return;
+  if(history.state&&history.state.man&&history.state.man!=='chu')history.back();else hien('chu');
+}
+addEventListener('popstate',e=>{
+  const m=e.state&&e.state.man||'chu',giu=()=>history.pushState({man},'');
+  if($('hop').open){giu();if(!$('hop').oncancel)$('hop').close();return}
+  if(man==='xem'&&conSua()){giu();return}
+  if(m==='xem'&&tong()){hien('xem');moXem(xemL)}else hien(m==='do'&&db.cur.lo?'do':'chu');
+});
+for(const b of document.querySelectorAll('.lui'))b.onclick=luiVe;
 function xoaO(){
-  d='';h='';loai='';o='D';sua=null;xacNhan=false;nhay=false;db.nhap=null;
+  d='';h='';loai='';o='D';sua=null;xacNhan=false;nhay=false;cg='';db.nhap=null;
   if(quay){db.cur.lo=quay.lo;db.cur.hang=quay.hang;quay=null}
 }
 // Sửa xong thì tự về đúng hàng đang đo dở (quay), không ghi nhầm hàng.
@@ -185,7 +225,7 @@ function moSua(g,k){
   const [x,y,l]=hang().t[k];sua=k;loai=l||'';d=x==null?'':vn(x);h=vn(y);tin('Đang sửa hàng '+g+', cây '+k);ve();
 }
 function dangDo(){
-  if(d!==''||h!==''||loai||sua!=null){tin(sua!=null?'Đang sửa cây '+sua+', bấm Lưu trước':'Cây này chưa lưu, bấm Lưu hoặc xóa số'+(loai?', bỏ chọn '+LOAI[loai]:''),true);return true}
+  if(d!==''||h!==''||loai||sua!=null){tin(man!=='do'?'Còn cây gõ dở chưa lưu. Bấm Đo tiếp để lưu':sua!=null?'Đang sửa cây '+sua+', bấm Lưu trước':'Cây này chưa lưu, bấm Lưu hoặc xóa số'+(loai?', bỏ chọn '+LOAI[loai]:''),true);return true}
   return false;
 }
 const goDo=x=>!!x&&!!(x.d||x.h||x.loai), hangKia=()=>db.hai?db.hai.hang.filter((_,i)=>i!==db.hai.k):[];
@@ -196,33 +236,42 @@ function dangDoHet(){
   tin('Hàng '+db.hai.hang[i]+' còn cây chưa lưu, bấm sang hàng đó lưu trước',true);return true;
 }
 function ve(){
-  const r=hang();
-  $('vLo').textContent=db.cur.lo||'Chọn';
-  $('vHang').textContent=r?db.cur.hang:'–';
-  $('vCay').textContent=r?(sua??(r.n||'–')):'–';
-  const H=r&&db.hai;
-  $('nHang').textContent='Hàng';$('nCay').textContent='Cây';$('bHang').className=$('bCay').className='';
-  $('app').className=H&&H.k?'hang'+(H.k+1):'';$('bBa').hidden=!H||H.hang.length<3;$('dau').className=$('bBa').hidden?'':'ba';$('bHai').textContent=H?'Đo '+H.hang.length+' hàng':'Đo nhiều hàng';$('bHai').setAttribute('aria-pressed',!!H);
+  const r=hang(),H=r&&db.hai,n=tong();
+  // Trang chủ
+  $('cTen').textContent=db.ten||'';
+  $('cTiepT').textContent=r?(n?'Đo tiếp':'Bắt đầu đo'):'Bắt đầu đo';
+  $('cTiepS').textContent=!r?'Chọn lô và hàng':'Lô '+db.cur.lo+', hàng '+(H?H.hang.map((g,i)=>i===H.k?db.cur.hang:g).join(', '):db.cur.hang+(r.n?', cây '+(sua??r.n):''));
+  const cl=Object.keys(db.lo).filter(dem).length;$('cXemS').textContent=n?n+' cây, '+cl+' lô':'Chưa có cây nào';
+  $('vGui').textContent=!n?'Chưa có số':daGui()?'Đã gửi đủ lúc '+db.gui.luc:'Có số chưa gửi';
+  [...$('cSo').querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',i+1===(H?H.hang.length:1)));
+  // Nhập số
+  $('mDo').className='man'+(H&&H.k?' hang'+(H.k+1):'');
+  $('bHang').textContent=!r?'Chọn lô':'Lô '+db.cur.lo+(H?'':', hàng '+db.cur.hang);
+  $('tab').hidden=!H;$('tab').replaceChildren();
   if(H){
     if(sua==null)H.hang[H.k]=db.cur.hang;
-    [['nHang','vHang','bHang'],['nCay','vCay','bCay'],['nBa','vBa','bBa']].slice(0,H.hang.length).forEach(([n,v,b],i)=>{
-      const dang=i===H.k,g=dang?db.cur.hang:H.hang[i],q=db.lo[db.cur.lo][g];
-      $(n).textContent='Hàng '+g+(!dang&&goDo(H.tam[i])?' …':'');$(v).textContent='Cây '+(dang&&sua!=null?sua:q?q.n||'–':1);$(b).className=dang?'dang':'cho';
+    H.hang.forEach((x,i)=>{
+      const dang=i===H.k,g=dang?db.cur.hang:x,q=db.lo[db.cur.lo][g],b=document.createElement('button'),t=document.createElement('b'),s=document.createElement('small');
+      t.textContent='Hàng '+g;s.textContent=!dang&&goDo(H.tam[i])?'đang gõ dở':'cây '+(dang&&sua!=null?sua:q?q.n||'–':1);
+      b.className=dang?'dang':'';b.append(t,s);b.onclick=()=>{if(i!==H.k)chuyen(i);else if(sua!=null)doiCay();else moHang()};$('tab').append(b);
     });
   }
+  $('vCay').textContent=!r?'–':o==='C'&&cg!==''?cg:sua??(r.n||'–');
   $('vD').textContent=d;$('vH').textContent=h;
-  $('oD').className=o==='D'?'on':'';$('oH').className=o==='H'?'on':'';
-  $('luu').textContent=xacNhan?'Đúng rồi, vẫn lưu':o==='D'&&h===''?'Tiếp: H':sua!=null?'Lưu sửa cây '+sua:H?'Lưu hàng '+db.cur.hang+', cây '+(r.n||'–'):'Lưu, sang cây kế';
-  $('luu').className=xacNhan?'canh':'';
+  for(const x of 'CDH')$('o'+x).className=o===x?'on':'';
+  $('luu').textContent=o==='C'?(cg?'Đến cây '+cg:'Gõ số cây'):xacNhan?'Đúng rồi, vẫn lưu':o==='D'&&h===''?'Tiếp: H':sua!=null?'Lưu sửa cây '+sua:'Lưu '+(H?'hàng '+db.cur.hang+', ':'')+'cây '+(r&&r.n||'–');
+  $('luu').className=xacNhan&&o!=='C'?'canh':'';
   $('bCut').setAttribute('aria-pressed',loai==='C');$('bKho').setAttribute('aria-pressed',loai==='K');
   $('phu').className=sua!=null?'sua':'';$('bBo').textContent='Xóa cây '+sua;
   $('bBo').hidden=$('bHet').hidden=sua==null;
-  $('bHuong').textContent=sua!=null?'Đổi lô, hàng, cây':huong(r)?'Số cây: lùi ▼':'Số cây: tăng ▲';
+  $('bHuong').textContent=sua!=null?'Đổi lô, hàng, cây':huong(r)?'Số lùi ▼':'Số tăng ▲';
   $('bHet').textContent='Thôi, không sửa';
-  $('vGui').textContent=!tong()?'chưa có số':daGui()?'đã gửi '+db.gui.luc:'chưa gửi';
+  if(man!=='do')return;
   const ds=$('ds');ds.replaceChildren();
-  const ks=r?Object.keys(r.t).map(Number).sort((a,b)=>huong(r)?a-b:b-a):[];
-  if(!ks.length){const p=document.createElement('p');p.textContent=r?'Hàng này chưa có cây nào':'Bấm ô Lô để bắt đầu';ds.append(p)}
+  // Cây vừa lưu nằm trên cùng (r.vua), rồi tới các cây còn lại theo hướng đi
+  const vua=(r&&r.vua||[]).filter(k=>r.t[k]);
+  const ks=r?[...vua,...Object.keys(r.t).map(Number).filter(k=>!vua.includes(k)).sort((a,b)=>huong(r)?a-b:b-a)]:[];
+  if(!ks.length){const p=document.createElement('p');p.textContent='Hàng này chưa có cây nào';ds.append(p)}
   for(const k of ks){
     const b=document.createElement('button'),[x,y]=r.t[k];
     for(const s of ['Cây '+k,'V '+vn(x),'H '+vn(y),LOAI[kieu(r.t[k])]||'Sửa']){const e=document.createElement('span');e.textContent=s;b.append(e)}
@@ -231,8 +280,21 @@ function ve(){
     ds.append(b);
   }
 }
+// Nhảy cây: gõ thẳng số cây vào ô Cây. Cây đã có số đo thì mở ra sửa, không ghi đè.
+function chotCay(){
+  if(cg==='')return true;
+  const n=nguyen(cg),r=hang();cg='';
+  if(!n){tin('Số cây phải từ 1 đến 999',true);return false}
+  if(r.t[n]){
+    if(d!==''||h!==''||loai){tin('Cây '+n+' đã có số đo, gõ số khác',true);return false}
+    moSua(db.cur.hang,n);return false;
+  }
+  r.n=n;luuMay();tin('Cây '+n);return true;
+}
+function chonO(x){if(o==='C'&&!chotCay()){ve();return}o=x;ve()}
 function phim(c){
   if(!db.cur.lo){tin('Chọn lô trước',true);return}
+  if(o==='C'){if(c!==',')cg=c==='⌫'?cg.slice(0,-1):(cg+c).slice(0,3);tin('');ve();return}
   if(hetCay(hang()))return;
   xacNhan=false;
   if(o==='H'&&h===''&&(c==='⌫'||nhay&&c===','))o='D';
@@ -247,6 +309,7 @@ function phim(c){
 }
 function luu(){
   const r=hang();if(!r){tin('Chọn lô trước',true);return}
+  if(o==='C'){if(chotCay())o=d===''?'D':'H';ve();return}
   if(hetCay(r))return;
   if(o==='D'&&h===''){o='H';ve();return}
   const x=so(d),y=so(h);
@@ -262,20 +325,21 @@ function luu(){
   const k=sua??r.n,cu=r.t[k];
   r.t[k]=cay(x||null,y,loai);const ten=LOAI[kieu(r.t[k])];
   const n=r.n;doi();
-  if(sua==null)ke(r,k);
+  if(sua==null){ke(r,k);r.vua=[k,...(r.vua||[]).filter(z=>z!==k)].slice(0,20)}
   if(!luuMay()){if(cu)r.t[k]=cu;else delete r.t[k];r.n=n;return}
-  xoaO();luuMay();tin('Đã lưu '+(db.hai?'hàng '+db.cur.hang+', ':'')+'cây '+k+(ten?' ('+ten.toLowerCase()+')':'')+(r.n?'':'. Bấm ô Hàng để đổi hàng'));ve();$('ds').scrollTop=0;
+  xoaO();luuMay();tin('Đã lưu '+(db.hai?'hàng '+db.cur.hang+', ':'')+'cây '+k+(ten?' ('+ten.toLowerCase()+')':'')+(r.n?'':'. Đã tới đầu hàng'));ve();$('ds').scrollTop=0;
   if(navigator.vibrate)navigator.vibrate(30);
 }
 for(const c of ['1','2','3','4','5','6','7','8','9',',','0','⌫']){
   const b=document.createElement('button');b.textContent=c;if(c==='⌫')b.setAttribute('aria-label','Xóa số');b.onclick=()=>phim(c);$('phim').append(b);
 }
 addEventListener('keydown',e=>{
-  if($('hop').open||e.ctrlKey||e.metaKey)return;
+  if(man!=='do'||$('hop').open||e.ctrlKey||e.metaKey)return;
   if(/^\d$/.test(e.key))phim(e.key);else if(e.key===','||e.key==='.')phim(',');
   else if(e.key==='Backspace')phim('⌫');else if(e.key==='Enter'){e.preventDefault();luu()}
 });
-$('oD').onclick=()=>{o='D';ve()};$('oH').onclick=()=>{o='H';ve()};$('luu').onclick=luu;
+$('oC').onclick=()=>{if(sua!=null){doiCay();return}if(o==='C'&&cg)return;o='C';cg='';tin('Gõ số cây sắp đo');ve()};
+$('oD').onclick=()=>chonO('D');$('oH').onclick=()=>chonO('H');$('luu').onclick=luu;
 for(const [i,l] of [['bCut','C'],['bKho','K']])$(i).onclick=()=>{
   if(!db.cur.lo){tin('Chọn lô trước',true);return}
   if(hetCay(hang()))return;
@@ -296,7 +360,7 @@ function doiCho(l,g,k,sau){
   const xongRoi=()=>{if(sau)setTimeout(sau);return true};
   const o3=[{nhan:'Lô',gt:l}];if(g)o3.push({nhan:'Hàng',gt:g,so:1});if(k)o3.push({nhan:'Cây',gt:k,so:1});
   let moi=null;
-  moHop(k?'Sửa chỗ ghi của cây '+k:g?'Sửa lô, số hàng của hàng '+g:'Sửa tên lô '+l,'Sửa ô bị ghi sai rồi bấm Đổi. Vanh và H giữ nguyên.',{ve:sau||(k?true:g?()=>suaHang(g,l):()=>$('bSua').click()),o3,ok:'Đổi',xong:()=>{
+  moHop(k?'Sửa chỗ ghi của cây '+k:g?'Sửa lô, số hàng của hàng '+g:'Sửa tên lô '+l,'Sửa ô bị ghi sai rồi bấm Đổi. Vanh và H giữ nguyên.',{ve:sau||true,o3,ok:'Đổi',xong:()=>{
     const v=[...$('hO').querySelectorAll('input')].map(i=>i.value.trim()),l2=v[0].toUpperCase(),g2=g?nguyen(v[1]):null,k2=k?nguyen(v[2]):null;
     const bao=s=>{$('hP').textContent=s;return false};
     if(!TEN_LO.test(l2))return bao('Tên lô chưa đúng.');
@@ -332,7 +396,7 @@ function hoiLui(){
     nut:[{c:'nhe',t:'Đi tăng dần: 1, 2, 3',f:()=>{$('hop').close();datHuong(false)}}]});
 }
 function datHuong(lui){
-  const r=hang();
+  const r=hang();if(o==='C'){o='D';cg=''}
   for(const g of hangKia()){const q=db.lo[db.cur.lo][g];if(q&&q.lui==null&&Object.keys(q.t).length)q.lui=!!db.lui}
   db.lui=lui;if(r)r.lui=lui;
   if(r&&!lui&&!r.n)ke(r,Math.max(0,...Object.keys(r.t).map(Number)));
@@ -348,7 +412,7 @@ $('bHuong').onclick=()=>{
 // Đo nhiều hàng: bấm ô của hàng nào thì ghi cho hàng đó, số đang gõ của mỗi hàng được giữ riêng.
 function chuyen(i){
   if(sua!=null){dangDo();return}
-  const H=db.hai;H.tam[H.k]={d,h,loai,o};H.k=i;db.cur.hang=H.hang[i];
+  const H=db.hai;H.tam[H.k]={d,h,loai,o:o==='C'?'D':o};H.k=i;cg='';db.cur.hang=H.hang[i];
   const m=H.tam[i]||{};d=m.d||'';h=m.h||'';loai=m.loai||'';o=m.o||'D';H.tam[i]=null;xacNhan=false;nhay=false;db.nhap=null;
   const r=hang();luuMay();tin('');ve();
   if(huong(r)&&r.n===1&&!Object.keys(r.t).length&&!goDo({d,h,loai}))hoiLui();
@@ -365,14 +429,15 @@ function datSoHang(so){
   }
   luuMay();tin(so===1?'Đo 1 hàng: hàng '+db.cur.hang:'Bấm ô hàng ở trên để đổi qua lại');ve();
 }
-$('bHai').onclick=()=>{
-  if(!db.cur.lo){tin('Chọn lô trước',true);return}
-  if(sua!=null){dangDo();return}
-  const dang=db.hai?db.hai.hang.length:1;
-  moHop('Đo mấy hàng cùng lúc?','Mỗi hàng có một ô ở trên. Nghe số của hàng nào thì bấm ô hàng đó rồi gõ.',{
-    chon:[1,2,3].map(n=>({t:n+' hàng',s:n===dang?'đang chọn':n===1?'một người đo':n+' người đo',on:n===dang,f:()=>{if(n!==dang)datSoHang(n)}}))});
-};
-function sangLo(l,n){db.cur.lo=l;if(db.hai)db.hai=moHai(n,db.hai.hang.length);sangHang(n)}
+for(const n of [1,2,3]){
+  const b=document.createElement('button');b.textContent=n+' hàng';$('cSo').append(b);
+  b.onclick=()=>{
+    if(!db.cur.lo){tin('Chọn lô, hàng trước',true);return}
+    if(sua!=null){dangDo();return}
+    if(n===(db.hai?db.hai.hang.length:1))return;
+    datSoHang(n);if((db.hai?db.hai.hang.length:1)===n)tin(n===1?'Đo 1 hàng':'Đo hàng '+db.hai.hang.join(', ')+'. Vào đo, bấm tên hàng để đổi qua lại');
+  };
+}
 function sangHang(n){
   if(hangKia().includes(n)){chuyen(db.hai.hang.indexOf(n));return}
   xoaO();db.cur.hang=n;const r=hang(),c=Object.keys(r.t).length;luuMay();
@@ -387,14 +452,14 @@ $('bHet').onclick=()=>{
 };
 
 let veTruoc=null; // hộp trong mục Sửa: nút Quay lại mở hộp trước đó
-let truocDong=null; // hỏi trước khi đóng hộp còn số chưa lưu
-function moHop(t,p,{ve=null,chon=[],bang=null,dong=null,o3=[],nhap=null,ok='',xong=null,nut=[]}){
+
+function moHop(t,p,{ve=null,chon=[],o3=[],nhap=null,ok='',xong=null,nut=[]}){
   $('hT').textContent=t;$('hP').textContent=p;$('chon').replaceChildren();$('hNut').replaceChildren();
   for(const c of chon){
     const b=document.createElement('button');b.textContent=c.t;b.className=c.cl||(c.on?'on':'');
     const s=document.createElement('small');s.textContent=c.s;b.append(s);b.onclick=()=>{$('hop').close();c.f()};$('chon').append(b);
   }
-  veTruoc=ve;$('hVe').hidden=!ve;$('hDong').hidden=!!ve;truocDong=dong;$('bang').replaceChildren(...(bang?[bang]:[]));$('bang').scrollTop=0;
+  veTruoc=ve;$('hVe').hidden=!ve;$('hDong').hidden=!!ve;
   $('hO').replaceChildren(...o3.map(c=>{const l=document.createElement('label'),i=document.createElement('input');l.textContent=c.nhan;i.value=c.gt;i.autocomplete='off';i.inputMode=c.so?'numeric':'text';l.append(i);return l}));
   $('hI').hidden=!nhap;$('hI').value='';$('hOk').hidden=!ok;$('hOk').textContent=ok;
   if(nhap){$('hI').placeholder=nhap.goi;$('hI').inputMode=nhap.so?'numeric':'text'}
@@ -404,55 +469,46 @@ function moHop(t,p,{ve=null,chon=[],bang=null,dong=null,o3=[],nhap=null,ok='',xo
   if(document.activeElement.tagName==='INPUT')document.activeElement.blur();
 }
 $('hF').onsubmit=e=>{e.preventDefault();if(hOK&&hOK($('hI').value.trim()))$('hop').close()};
-$('hDong').onclick=()=>{if(!truocDong||truocDong())$('hop').close()};
-$('hop').addEventListener('cancel',e=>{if(truocDong&&!truocDong())e.preventDefault()});
-$('hLai').onclick=()=>{if(truocDong&&!truocDong())return;const f=veTruoc;$('hop').close();if(f!==true)f()};
+$('hDong').onclick=()=>$('hop').close();
+$('hLai').onclick=()=>{const f=veTruoc;$('hop').close();if(f!==true)f()};
+$('hop').addEventListener('close',()=>{if(man==='xem'&&!$('hop').open)lamMoi()});
 function hoi(t,p,ok,f,ve){moHop(t,p,{ok,xong:f,ve})}
 const nguyen=s=>/^\d{1,3}$/.test(s)&&+s>0?+s:null;
 
-$('bLo').onclick=()=>{
+function moLo(){
   if(dangDoHet())return;
   const ls=Object.keys(db.lo).sort(xep);
-  moHop('Chọn lô',ls.length?'Bấm vào lô đang đo.':'Gõ tên các lô một lần, cách nhau bằng dấu phẩy. Ví dụ: 80, 81, E18',{
-    chon:ls.map(l=>({t:l,s:dem(l)+' cây',on:l===db.cur.lo,f:()=>{
-      const hs=Object.keys(db.lo[l]).map(Number).filter(k=>Object.keys(db.lo[l][k].t).length);
-      sangLo(l,hs.length?Math.max(...hs):1);tin('Lô '+l+', hàng '+db.cur.hang);
-    }})),
+  moHop('Chọn lô',ls.length?'Bấm vào lô sắp đo.':'Gõ tên các lô một lần, cách nhau bằng dấu phẩy. Ví dụ: 80, 81, E18',{
+    chon:ls.map(l=>({t:l,s:dem(l)+' cây',on:l===db.cur.lo,f:()=>moHang(l)})),
     nhap:{goi:'Tên lô mới'},ok:'Thêm lô',
     xong:v=>{
       const m=[...new Set(v.split(/[,;\n]/).map(s=>s.trim().toUpperCase()).filter(Boolean))];if(!m.length||!m.every(l=>TEN_LO.test(l)))return false;
       for(const l of m)if(!Object.hasOwn(db.lo,l))db.lo[l]={};
-      if(m.length===1){sangLo(m[0],1);return true}
-      luuMay();$('bLo').onclick();return false;
+      luuMay();if(m.length===1){setTimeout(()=>moHang(m[0]));return true}
+      moLo();return false;
     }});
-};
-function moHang(){
-  if(!db.cur.lo){$('bLo').onclick();return}
+}
+// moi: tên lô vừa chọn ở Trang chủ. Không có moi là đổi hàng ngay trong lô đang đo.
+function moHang(moi){
   if(dangDo())return;
-  const L=db.lo[db.cur.lo];
-  const hs=Object.keys(L).map(Number).filter(k=>Object.keys(L[k].t).length).sort((a,b)=>a-b);
-  moHop('Hàng của lô '+db.cur.lo,hs.length?'Bấm hàng cũ để xem, sửa, hoặc gõ số hàng khác.':'Gõ số hàng muốn đo.',{
-    chon:hs.map(k=>({t:k,s:Object.keys(L[k].t).length+' cây',on:k===db.cur.hang,f:()=>sangHang(k)})),
-    nhap:{goi:'Số hàng',so:1},ok:'Đến hàng này',xong:v=>{const n=nguyen(v);if(!n)return false;sangHang(n);return true}});
+  const l=moi||db.cur.lo,L=db.lo[l],hs=hangCo(l);
+  const den=n=>{
+    if(moi){db.cur.lo=l;db.cur.hang=n;if(db.hai)db.hai=moHai(n,db.hai.hang.length);xoaO();sang('do')}
+    sangHang(n);
+  };
+  moHop('Lô '+l+', hàng mấy?',hs.length?'Bấm hàng đang đo dở, hoặc gõ số hàng khác.':'Gõ số hàng sắp đo.',{ve:moi?moLo:null,
+    chon:hs.map(k=>({t:k,s:Object.keys(L[k].t).length+' cây',on:l===db.cur.lo&&k===db.cur.hang,f:()=>den(k)})),
+    nhap:{goi:'Số hàng',so:1},ok:'Đo hàng này',xong:v=>{const n=nguyen(v);if(!n)return false;den(n);return true}});
 }
-$('bHang').onclick=()=>bamO(0);$('bCay').onclick=()=>bamO(1);$('bBa').onclick=()=>bamO(2);
-function bamO(i){
-  if(!db.cur.lo){$('bLo').onclick();return}
-  if(!db.hai){i?moCay():moHang();return}
-  if(i!==db.hai.k)chuyen(i);else if(sua!=null)doiCay();else moHang();
-}
-function moCay(){
-  if(!db.cur.lo){$('bLo').onclick();return}
-  if(sua!=null){doiCay();return}
-  if(dangDo())return;
-  const q=hang(),kt=q.n;
-  moHop('Đến cây số','Gõ số cây muốn nhảy tới, hoặc bỏ qua chỗ không có cây.',{chon:kt?[{t:'Bỏ qua cây '+kt,s:'chỗ này không có cây',cl:'ke',f:()=>{ke(q,kt);luuMay();tin('Bỏ qua cây '+kt);ve()}}]:[],nhap:{goi:'Số cây',so:1},ok:'Đến cây này',xong:v=>{
-    const n=nguyen(v),r=hang();if(!n)return false;
-    if(r.t[n])moSua(db.cur.hang,n);
-    else{r.n=n;luuMay();tin('Cây '+n)}
-    ve();return true}});
-}
-
+$('cLo').onclick=moLo;
+$('cTiep').onclick=()=>{if(db.cur.lo)sang('do');else moLo()};
+$('bHang').onclick=()=>{if(sua!=null)doiCay();else moHang()};
+$('bBang').onclick=()=>{if(sua!=null){dangDo();return}if(!tong()){tin('Chưa có cây nào để xem',true);return}moXem(db.cur.lo)};
+$('cXem').onclick=()=>{if(sua!=null){dangDo();return}if(!tong()){tin('Chưa có cây nào để xem',true);return}moXem(db.cur.lo)};
+function doiTen(sau){moHop('Tên người đo','Để biết file của ai. Để trống cũng được.',{nhap:{goi:'Ví dụ: Khoa'},ok:sau?'Tiếp':'Lưu tên',xong:v=>{db.ten=(v||'khong ten').slice(0,30);luuMay();ve();if(sau)setTimeout(sau);return true}})}
+$('cKhac').onclick=()=>moHop('Cài đặt',db.ten?'Người đo: '+db.ten:'Chưa có tên người đo.',{nut:[
+  {c:'vua',t:'Đổi tên người đo',f:()=>doiTen()},
+  {c:'vua',t:'Lưu file dự phòng vào máy',f:()=>{if(!tong()){$('hP').textContent='Chưa có cây nào để lưu.';return}taiVe(tep());$('hop').close();tin('Đã lưu file dự phòng vào máy')}}]});
 function dong(){
   const a=[];
   for(const l of Object.keys(db.lo).sort(xep))for(const g of Object.keys(db.lo[l]).map(Number).sort((x,y)=>x-y)){
@@ -469,22 +525,38 @@ function tep(){
 function taiVe(f){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 // Tự lưu số đang gõ dở khi rời trang. Bỏ qua nếu bản trong máy mới hơn (trang mở ở hai chỗ).
 function ghiTam(){
-  const p=goDo({d,h,loai})||sua!=null?{d,h,loai,o,sua,quay}:null;
+  const p=goDo({d,h,loai})||sua!=null?{d,h,loai,o:o==='C'?'D':o,sua,quay}:null;
   if(!p&&!db.nhap)return;
   try{const s=JSON.parse(localStorage.getItem(KHOA)||'null');if(s&&(s.v||0)!==(db.v||0))return}catch(e){return}
   db.nhap=p;luuMay();
 }
 addEventListener('visibilitychange',()=>{if(document.hidden)ghiTam()});addEventListener('pagehide',ghiTam);
 // Bảng sửa cả hàng: gõ thẳng vào ô, bấm Lưu một lần. Bấm số cây để đổi lô, hàng, cây hoặc xóa.
+let xemL=null,xemG=null,conSua=()=>false,coSua=()=>false;
+// Số lạ: quá xa mức giữa của lô. Số cây nhảy cách là bình thường (đo theo ranh), không báo.
+function mucGiua(l){
+  const c=Object.values(db.lo[l]).flatMap(r=>Object.values(r.t)),g=i=>{const a=c.map(x=>x[i]).filter(x=>x!=null).sort((x,y)=>x-y);return a.length<10?null:a[a.length>>1]};
+  return [g(0),g(1)];
+}
+function soLa([v,h],[mv,mh]){
+  const a=[];
+  if(v!=null&&(v<MIN_V||v>MAX_V||mv&&(v<mv*.4||v>mv*1.9)))a.push('vanh '+vn(v));
+  if(h>MAX_H||mh&&h>mh*2.2)a.push('H '+vn(h));
+  return a.join(', ');
+}
 function suaHang(g,l=db.cur.lo,tb){
-  const t=db.lo[l][g].t,bang=document.createElement('table'),ds=[];let chac='',bo=false;
+  const cuon=xemL===l&&xemG===g?$('bang').scrollTop:0;xemL=l;xemG=g;conSua=coSua=()=>false;sang('xem');
+  const t=db.lo[l][g].t,bang=document.createElement('table'),ds=[],giua=mucGiua(l),la=[];let chac='',bo=false;
   const o=(e,chu)=>{const x=document.createElement(e);if(chu!=null)x.textContent=chu;return x};
   const dau=bang.createTHead().insertRow();for(const s of ['Cây','Vanh','H','Loại'])dau.append(o('th',s));
   const than=bang.createTBody(),khac=()=>ds.filter(x=>x.v.value!==x.v0||x.h.value!==x.h0||x.l.value!==x.l0);
+  const chua=()=>{if(khac().length)tin('Có ô vừa sửa, bấm Lưu trước',true);return khac().length>0};
+  coSua=()=>khac().length>0;
+  conSua=()=>{if(bo||!khac().length)return false;bo=true;tin('Có ô chưa lưu. Bấm Lưu, hoặc quay lại lần nữa để bỏ',true);return true};
   for(const k of Object.keys(t).map(Number).sort((a,b)=>a-b)){
-    const r=than.insertRow(),nut=o('button',k);nut.type='button';
-    nut.onclick=()=>{if(khac().length){$('hP').textContent='Có ô vừa sửa, bấm Lưu trước.';return}
-      doiCho(l,g,k,()=>{const R=db.lo[l]&&db.lo[l][g];if(R&&Object.keys(R.t).length)suaHang(g,l);else if(tong())moXem(l)})};
+    const r=than.insertRow(),nut=o('button',k),s0=soLa(t[k],giua);
+    if(s0){r.className='la';la.push([k,s0,r])}
+    nut.onclick=()=>{if(!chua())doiCho(l,g,k,lamMoi)};
     r.insertCell().append(nut);
     const [v0,h0]=[t[k][0]==null?'':vn(t[k][0]),vn(t[k][1])],x={k,v0,h0,l0:kieu(t[k])};
     for(const [ten,gt] of [['v',v0],['h',h0]]){
@@ -496,32 +568,44 @@ function suaHang(g,l=db.cur.lo,tb){
     s.value=x.l0;s.onchange=()=>{s.className=s.value!==x.l0?'doi':'';bo=false};r.insertCell().append(s);
     ds.push(x);
   }
-  moHop('Xem / Sửa',tb||'Bấm vào ô để sửa rồi bấm Lưu. Bấm số cây để đổi lô, hàng, cây hoặc xóa.',{ve:true,bang,ok:'Lưu',
-    dong:()=>{if(bo||!khac().length)return true;bo=true;$('hop').scrollTop=0;$('hP').textContent='Có ô chưa lưu. Bấm Lưu, hoặc bấm thoát lần nữa để bỏ.';return false},
-    xong:()=>{
-      const dung=s=>/^\d{1,4}([.,]\d{1,2})?$/.test(s),ghi=[],xem=[];
-      for(const x of khac()){
-        const v=x.v.value.trim(),h=x.h.value.trim(),bao=(i,s)=>{i.className='xem';i.focus();$('hP').textContent='Cây '+x.k+': '+s;return false};
-        if(!dung(h)||!so(h))return bao(x.h,'H chưa đúng.');
-        const ma=x.l.value===x.l0?t[x.k][2]||'':x.l.value;
-        if(v===''?!(so(h)<CUT)&&ma!=='C':!dung(v)||!so(v))return bao(x.v,v===''?'chưa có vanh.':'vanh chưa đúng.');
-        const a=v===''?null:so(v),b=so(h);
-        if(a!=null&&(a<MIN_V||a>MAX_V)){x.v.className='xem';xem.push('cây '+x.k+' vanh '+vn(a))}
-        if(b>MAX_H){x.h.className='xem';xem.push('cây '+x.k+' H '+vn(b))}
-        if(ma==='C'&&b>=CUT){x.l.className='xem';xem.push('cây '+x.k+' cụt đọt mà H '+vn(b))}
-        ghi.push([x.k,cay(a,b,ma)]);
-      }
-      if(!ghi.length)return true;
-      if(xem.length&&chac!==xem.join()){chac=xem.join();$('hP').textContent='Xem lại: '+xem.join(', ')+'. Đúng rồi thì bấm Lưu lần nữa.';return false}
-      const cu=ghi.map(([k])=>[k,t[k]]),v1=db.v;for(const [k,s] of ghi)t[k]=s;
-      doi();if(!luuMay()){for(const [k,s] of cu)t[k]=s;db.v=v1;return false}
-      ve();suaHang(g,l,'Đã lưu '+ghi.length+' cây vừa sửa ở hàng '+g+'.');return false},
-    nut:[{c:'vua',t:'Đổi cả hàng, cả lô, việc khác',f:()=>{if(khac().length){$('hP').textContent='Có ô vừa sửa, bấm Lưu trước.';return}moKhac(l,g)}}]});
-  const chonO=(ds,gt,cl,f)=>{const s=o('select');s.className=cl;for(const [ma,chu] of ds){const p=o('option',chu);p.value=ma;s.append(p)}
-    s.value=gt;s.onchange=()=>{if(khac().length){s.value=gt;$('hP').textContent='Có ô vừa sửa, bấm Lưu trước.';return}f(s.value)};$('chon').append(s);return s};
-  chonO(Object.keys(db.lo).filter(dem).sort(xep).map(x=>[x,'Lô '+x]),l,'',x=>moXem(x)).setAttribute('aria-label','Xem lô');
-  chonO(hangCo(l).map(x=>[x,'Hàng '+x+' ('+Object.keys(db.lo[l][x].t).length+' cây)']),g,'rong',x=>suaHang(+x,l)).setAttribute('aria-label','Xem hàng');
-  const nd=o('button','Tăng / giảm số cây hàng loạt');nd.className='don';nd.onclick=()=>{if(khac().length){$('hP').textContent='Có ô vừa sửa, bấm Lưu trước.';return}moDon(l,g)};$('chon').append(nd);
+  $('bang').replaceChildren(bang);$('bang').scrollTop=cuon;
+  tin(tb||'Bấm vào ô để sửa. Bấm số cây để đổi chỗ, xóa');
+  $('xLa').hidden=!la.length;
+  $('xLa').textContent='Nên xem lại: '+la.slice(0,3).map(([k,s])=>'cây '+k+' ('+s+')').join(', ')+(la.length>3?' và '+(la.length-3)+' cây nữa':'');
+  $('xLa').onclick=()=>{$('bang').scrollTop=la[0][2].offsetTop-60};
+  $('xLuu').onclick=()=>{
+    const dung=s=>/^\d{1,4}([.,]\d{1,2})?$/.test(s),ghi=[],xem=[];
+    for(const x of khac()){
+      const v=x.v.value.trim(),h=x.h.value.trim(),bao=(i,s)=>{i.className='xem';i.focus();tin('Cây '+x.k+': '+s,true)};
+      if(!dung(h)||!so(h))return bao(x.h,'H chưa đúng');
+      const ma=x.l.value===x.l0?t[x.k][2]||'':x.l.value;
+      if(v===''?!(so(h)<CUT)&&ma!=='C':!dung(v)||!so(v))return bao(x.v,v===''?'chưa có vanh':'vanh chưa đúng');
+      const a=v===''?null:so(v),b=so(h);
+      if(a!=null&&(a<MIN_V||a>MAX_V)){x.v.className='xem';xem.push('cây '+x.k+' vanh '+vn(a))}
+      if(b>MAX_H){x.h.className='xem';xem.push('cây '+x.k+' H '+vn(b))}
+      if(ma==='C'&&b>=CUT){x.l.className='xem';xem.push('cây '+x.k+' cụt đọt mà H '+vn(b))}
+      ghi.push([x.k,cay(a,b,ma)]);
+    }
+    if(!ghi.length){tin('Chưa có ô nào thay đổi');return}
+    if(xem.length&&chac!==xem.join()){chac=xem.join();tin('Xem lại: '+xem.join(', ')+'. Đúng rồi thì bấm Lưu lần nữa',true);return}
+    const cu=ghi.map(([k])=>[k,t[k]]),v1=db.v;for(const [k,s] of ghi)t[k]=s;
+    doi();if(!luuMay()){for(const [k,s] of cu)t[k]=s;db.v=v1;return}
+    ve();suaHang(g,l,'Đã lưu '+ghi.length+' cây vừa sửa');
+  };
+  $('xDon').onclick=()=>{if(!chua())moDon(l,g)};
+  $('xKhac').onclick=()=>{if(!chua())moKhac(l,g)};
+  const chonXem=(cac,gt,ten,f)=>{const s=o('select');for(const [ma,chu] of cac){const p=o('option',chu);p.value=ma;s.append(p)}
+    s.setAttribute('aria-label',ten);s.value=gt;s.onchange=()=>{if(chua()){s.value=gt;return}f(s.value)};return s};
+  $('xChon').replaceChildren(
+    chonXem(Object.keys(db.lo).filter(dem).sort(xep).map(x=>[x,'Lô '+x]),l,'Xem lô',x=>moXem(x)),
+    chonXem(hangCo(l).map(x=>[x,'Hàng '+x+' ('+Object.keys(db.lo[l][x].t).length+' cây)']),g,'Xem hàng',x=>suaHang(+x,l)));
+}
+// Vẽ lại bảng sau khi đóng hộp (đổi chỗ, xóa…), giữ câu báo vừa hiện.
+function lamMoi(){
+  if(man!=='xem'||coSua())return;
+  if(!tong()){luiVe();return}
+  const R=db.lo[xemL]&&db.lo[xemL][xemG],s=$('xP').textContent;
+  if(R&&Object.keys(R.t).length)suaHang(xemG,xemL,s);else moXem(xemL,s);
 }
 // Đôn số cây: mọi cây trong khung a–b cùng tăng hoặc giảm s số. Không ghi đè cây nằm ngoài khung.
 function moDon(l,g){
@@ -539,12 +623,12 @@ function moDon(l,g){
     if(tr.length)return bao('Cây '+tr.slice(0,5).join(', ')+(tr.length>5?'…':'')+' nằm ngoài khung và đã có số liệu. Chọn khung rộng hơn, để khỏi ghi đè.');
     const t0=r.t,n0=r.n,v0=db.v,t={},vua=r.n+(huong(r)?1:-1);
     for(const k of co)t[k>=a&&k<=b?k+s:k]=t0[k];
-    r.t=t;if(vua>=a&&vua<=b)r.n=Math.max(0,r.n+s);
+    r.t=t;delete r.vua;if(vua>=a&&vua<=b)r.n=Math.max(0,r.n+s);
     if(r.n&&t[r.n])ke(r,r.n);
     doi();if(!luuMay()){r.t=t0;r.n=n0;db.v=v0;return}
-    ve();suaHang(g,l,'Đã '+(s>0?'tăng':'giảm')+' '+ks.length+' cây: '+ks[0]+'–'+ks[ks.length-1]+' thành '+(ks[0]+s)+'–'+(ks[ks.length-1]+s)+'.');
+    $('hop').close();ve();suaHang(g,l,'Đã '+(s>0?'tăng':'giảm')+' '+ks.length+' cây: '+ks[0]+'–'+ks[ks.length-1]+' thành '+(ks[0]+s)+'–'+(ks[ks.length-1]+s)+'.');
   };
-  moHop('Tăng / giảm số cây','Hàng '+g+', lô '+l+'. Mọi cây trong khung cùng đổi số, vanh và H giữ nguyên.',{ve:()=>suaHang(g,l),
+  moHop('Tăng / giảm số cây','Hàng '+g+', lô '+l+'. Mọi cây trong khung cùng đổi số, vanh và H giữ nguyên.',{ve:true,
     o3:[{nhan:'Từ cây',gt:co[0],so:1},{nhan:'Đến cây',gt:co[co.length-1],so:1},{nhan:'Mấy số',gt:1,so:1}],
     nut:[{c:'chinh',f:()=>don(1)},{c:'chinh giam',f:()=>don(-1)}]});
   const nhan=()=>{const [a,b,m]=doc(),dc=a&&b&&m&&a<=b;[1,-1].forEach((x,i)=>{
@@ -553,22 +637,17 @@ function moDon(l,g){
   nhan();
 }
 const hangCo=l=>Object.keys(db.lo[l]).map(Number).filter(k=>Object.keys(db.lo[l][k].t).length).sort((a,b)=>a-b);
-function moXem(l){
+function moXem(l,tb){
   if(!l||!db.lo[l]||!dem(l))l=Object.keys(db.lo).sort(xep).find(dem);
-  const hs=hangCo(l);suaHang(l===db.cur.lo&&hs.includes(db.cur.hang)?db.cur.hang:hs[hs.length-1],l);
+  const hs=hangCo(l);suaHang(l===db.cur.lo&&hs.includes(db.cur.hang)?db.cur.hang:hs[hs.length-1],l,tb);
 }
-$('bSua').onclick=()=>{
-  if(sua!=null){dangDo();return}
-  if(!tong()){tin('Chưa có cây nào để xem',true);return}
-  moXem(db.cur.lo);
-};
 function moKhac(l,g){
-  moHop('Lô '+l+', hàng '+g,'Lô '+l+' có '+dem(l)+' cây.',{ve:()=>suaHang(g,l),
-    nut:[{c:'vua',t:'Đổi lô hoặc số hàng của cả hàng '+g,f:()=>doiCho(l,g)},{c:'vua',t:'Ghi nhầm lô: đổi cả lô '+l,f:()=>doiCho(l)},{c:'nhe',t:'Lưu file dự phòng vào máy',f:()=>taiVe(tep())},
+  moHop('Lô '+l+', hàng '+g,'Lô '+l+' có '+dem(l)+' cây.',{ve:true,
+    nut:[{c:'vua',t:'Đổi lô hoặc số hàng của cả hàng '+g,f:()=>doiCho(l,g)},{c:'vua',t:'Ghi nhầm lô: đổi cả lô '+l,f:()=>doiCho(l)},
       {c:'do',t:'Xóa số liệu lô '+l+' trên máy',f:()=>{hoi('Xóa '+dem(l)+' cây của lô '+l+'?',(daGui()?'':'SỐ LIỆU CHƯA GỬI. ')+'Xóa rồi không lấy lại được. Gõ lại tên lô để xóa.','Xóa hẳn',null,()=>moKhac(l,g));xoaLo(l)}}]});
 }
 function moGui(){
-  if(GUI_URL&&!db.ten){moHop('Tên người đo','Để biết file của ai. Chỉ hỏi một lần, để trống cũng được.',{nhap:{goi:'Ví dụ: Khoa'},ok:'Tiếp',xong:v=>{db.ten=(v||'khong ten').slice(0,30);luuMay();setTimeout(moGui);return true}});return}
+  if(GUI_URL&&!db.ten){doiTen(moGui);return}
   moHop('Gửi số liệu',tong()+' cây, gồm tất cả các lô trong máy này.'+(daGui()?' Số liệu này đã gửi lúc '+db.gui.luc+'.':''),{
     nut:[{c:'chinh',t:'Gửi',f:()=>{$('hop').close();gui()}}]});
 }
@@ -604,7 +683,10 @@ function xoaLo(l){
   hOK=v=>{if(v.toUpperCase()!==l)return false;db.lo[l]={};doi();if(l===db.cur.lo){xoaO();db.cur.hang=1;if(db.hai)db.hai=moHai(1,db.hai.hang.length)}luuMay();tin('Đã xóa số liệu lô '+l);ve();return true};
 }
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-if(db.nhap){const p=db.nhap,q=p.sua==null||(hang()&&hang().t[p.sua]);if(q){d=p.d;h=p.h;loai=p.loai||'';o=p.o;sua=p.sua;quay=p.quay;tin('Mở lại số đang gõ dở')}db.nhap=null}
+if(db.nhap){const p=db.nhap,q=p.sua==null||(hang()&&hang().t[p.sua]);if(q){d=p.d;h=p.h;loai=p.loai||'';o=p.o;sua=p.sua;quay=p.quay;tin('Còn số đang gõ dở chưa lưu')}db.nhap=null}
+// Tải lại trang giữa chừng thì ở nguyên màn hình Nhập số; mở mới thì vào Trang chủ.
+if(history.state&&history.state.man==='do'&&db.cur.lo){man='do';$('mChu').hidden=true;$('mDo').hidden=false}
+else history.replaceState({man:'chu'},'');
 // Bản cũ ghi ô D: hỏi một lần số cũ là vanh hay đường kính, để không tính sai gỗ.
 if(!db.vanh){
   const xongVanh=nhan=>{
@@ -625,7 +707,7 @@ fetch('lo.json').then(r=>r.ok?r.json():[]).then(a=>{
   for(const l of m)db.lo[l]={};
   luuMay();ve();
 }).catch(()=>{});
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{if(!$('tin').textContent)tin('Sẵn sàng dùng không cần mạng')}).catch(()=>tin('Chưa dùng được khi mất mạng, mở lại lúc có mạng',true));
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{if(man==='chu'&&!$('tin').textContent)tin('Sẵn sàng dùng không cần mạng')}).catch(()=>tin('Chưa dùng được khi mất mạng, mở lại lúc có mạng',true));
 ve();
 </script>
 </body>
