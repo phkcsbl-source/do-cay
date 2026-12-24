@@ -82,7 +82,7 @@ dialog .do{width:100%;min-height:48px;margin-top:18px;background:#fff;color:#b91
 #chon button{background:#e7ece4;padding:10px 4px;min-height:56px;font-size:20px;font-weight:700;overflow-wrap:anywhere}
 #chon button.on{background:#14532d;color:#fff}
 #hO{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-#hO label{font-size:15px;color:#46554a}
+#hN{display:block;margin-bottom:4px;font-size:17px;font-weight:600}#hO label{font-size:15px;color:#46554a}
 #chon .ke{grid-column:1/-1;background:#15803d;color:#fff}
 #chon .dam{background:#14532d;color:#fff}
 #phu #bHuong{background:#dcefdc;border-color:#15803d;color:#14532d;font-weight:700}
@@ -160,7 +160,7 @@ dialog .vua{width:100%;min-height:48px;margin-top:8px;background:#dcefdc;color:#
   <div id="hVe" hidden><button id="hLai">‹ Quay lại</button></div>
   <h2 id="hT"></h2><p id="hP"></p>
   <div id="chon"></div>
-  <form id="hF"><div id="hO"></div><input id="hI" autocomplete="off" aria-labelledby="hT"><button class="chinh" id="hOk"></button></form>
+  <form id="hF"><div id="hO"></div><label id="hN" for="hI"></label><input id="hI" autocomplete="off"><button class="chinh" id="hOk"></button></form>
   <div id="hNut"></div>
   <button class="nhe" id="hDong">Đóng</button>
 </dialog>
@@ -259,10 +259,10 @@ function ve(){
       b.className=dang?'dang':'';b.append(t,s);b.onclick=()=>{if(i!==H.k)chuyen(i);else if(sua!=null)doiCay();else moHang()};$('tab').append(b);
     });
   }
-  $('vCay').textContent=!r?'–':o==='C'&&cg!==''?cg:sua??(r.n||'–');
+  $('vCay').textContent=!r?'–':o==='C'?cg:sua??(r.n||'–');
   $('vD').textContent=d;$('vH').textContent=h;
   for(const x of 'CDH')$('o'+x).className=o===x?'on':'';
-  $('luu').textContent=o==='C'?(cg?'Đến cây '+cg:'Gõ số cây'):xacNhan?'Đúng rồi, vẫn lưu':o==='D'&&h===''?'Tiếp: H':sua!=null?'Lưu sửa cây '+sua:'Lưu '+(H?'hàng '+db.cur.hang+', ':'')+'cây '+(r&&r.n||'–');
+  $('luu').textContent=o==='C'?(cg?'Đến cây '+cg:r&&r.n?'Giữ cây '+r.n:'Gõ số cây'):xacNhan?'Đúng rồi, vẫn lưu':o==='D'&&h===''?'Tiếp: H':sua!=null?'Lưu sửa cây '+sua:'Lưu '+(H?'hàng '+db.cur.hang+', ':'')+'cây '+(r&&r.n||'–');
   $('luu').className=xacNhan&&o!=='C'?'canh':'';
   $('bCut').setAttribute('aria-pressed',loai==='C');$('bKho').setAttribute('aria-pressed',loai==='K');
   $('phu').className=sua!=null?'sua':'';$('bBo').textContent='Xóa cây '+sua;
@@ -341,7 +341,7 @@ addEventListener('keydown',e=>{
   if(/^\d$/.test(e.key))phim(e.key);else if(e.key===','||e.key==='.')phim(',');
   else if(e.key==='Backspace')phim('⌫');else if(e.key==='Enter'){e.preventDefault();luu()}
 });
-$('oC').onclick=()=>{if(sua!=null){doiCay();return}if(o==='C'&&cg)return;o='C';cg='';tin('Gõ số cây sắp đo');ve()};
+$('oC').onclick=()=>{if(sua!=null){doiCay();return}if(o==='C')return;const r=hang();if(!r){tin('Chọn lô trước',true);return}o='C';tin('Gõ số cây sắp đo'+(r.n?'. Không gõ thì vẫn là cây '+r.n:''));ve()};
 $('oD').onclick=()=>chonO('D');$('oH').onclick=()=>chonO('H');$('luu').onclick=luu;
 for(const [i,l] of [['bCut','C'],['bKho','K']])$(i).onclick=()=>{
   if(!db.cur.lo){tin('Chọn lô trước',true);return}
@@ -394,7 +394,7 @@ function doiCay(){
   doiCho(db.cur.lo,db.cur.hang,sua);
 }
 function hoiLui(){
-  moHop('Đi lùi từ cây số mấy?','Hàng '+db.cur.hang+'. Gõ số của cây đầu tiên sắp đo, máy sẽ tự giảm dần: 30, 29, 28…',{nhap:{goi:'Ví dụ: 30',so:1},ok:'Bắt đầu',
+  moHop('Đi lùi từ cây số mấy?','Hàng '+db.cur.hang+'. Gõ số của cây đầu tiên sắp đo, mỗi cây sau máy tự giảm 1 số.',{nhap:{goi:'Cây bắt đầu',so:1},ok:'Bắt đầu',
     xong:v=>{const n=nguyen(v),r=hang();if(!n)return false;if(r.t[n]){$('hP').textContent='Cây '+n+' đã có số liệu, gõ số khác.';return false}r.n=n;luuMay();tin('Đi lùi từ cây '+n);ve();return true},
     nut:[{c:'nhe',t:'Đi tăng dần: 1, 2, 3',f:()=>{$('hop').close();datHuong(false)}}]});
 }
@@ -465,8 +465,8 @@ function moHop(t,p,{ve=null,chon=[],o3=[],nhap=null,ok='',xong=null,nut=[]}){
   }
   veTruoc=ve;$('hVe').hidden=!ve;$('hDong').hidden=!!ve;
   $('hO').replaceChildren(...o3.map(c=>{const l=document.createElement('label'),i=document.createElement('input');l.textContent=c.nhan;i.value=c.gt;i.autocomplete='off';i.inputMode=c.so?'numeric':'text';l.append(i);return l}));
-  $('hI').hidden=!nhap;$('hI').value='';$('hOk').hidden=!ok;$('hOk').textContent=ok;
-  if(nhap){$('hI').placeholder=nhap.goi;$('hI').inputMode=nhap.so?'numeric':'text'}
+  $('hI').hidden=$('hN').hidden=!nhap;$('hI').value='';$('hOk').hidden=!ok;$('hOk').textContent=ok;
+  if(nhap){$('hN').textContent=nhap.goi;$('hI').inputMode=nhap.so?'numeric':'text'}
   hOK=xong;
   for(const c of nut){const b=document.createElement('button');b.className=c.c;b.textContent=c.t;b.onclick=c.f;$('hNut').append(b)}
   if(!$('hop').open)$('hop').showModal();
@@ -505,7 +505,7 @@ $('cTiep').onclick=()=>{if(db.cur.lo)sang('do');else moLo()};
 $('bHang').onclick=()=>{if(sua!=null)doiCay();else moHang()};
 $('bBang').onclick=()=>{if(sua!=null){dangDo();return}if(!tong()){tin('Chưa có cây nào để xem',true);return}moXem(db.cur.lo)};
 $('cXem').onclick=()=>{if(sua!=null){dangDo();return}if(!tong()){tin('Chưa có cây nào để xem',true);return}moXem(db.cur.lo)};
-function doiTen(sau){moHop('Tên người đo','Để biết file của ai. Để trống cũng được.',{nhap:{goi:'Ví dụ: Khoa'},ok:sau?'Tiếp':'Lưu tên',xong:v=>{db.ten=(v||'khong ten').slice(0,30);luuMay();ve();if(sau)setTimeout(sau);return true}})}
+function doiTen(sau){moHop('Tên người đo','Để biết file của ai. Để trống cũng được.',{nhap:{goi:'Tên'},ok:sau?'Tiếp':'Lưu tên',xong:v=>{db.ten=(v||'khong ten').slice(0,30);luuMay();ve();if(sau)setTimeout(sau);return true}})}
 $('cKhac').onclick=()=>moHop('Cài đặt',db.ten?'Người đo: '+db.ten:'Chưa có tên người đo.',{nut:[
   {c:'vua',t:'Đổi tên người đo',f:()=>doiTen()},
   {c:'vua',t:'Lưu file dự phòng vào máy',f:()=>{if(!tong()){$('hP').textContent='Chưa có cây nào để lưu.';return}taiVe(tep());$('hop').close();tin('Đã lưu file dự phòng vào máy')}}]});
@@ -679,7 +679,7 @@ $('gui').onclick=()=>{
   moGui();
 };
 function xoaLo(l){
-  $('hI').hidden=false;$('hI').placeholder='Gõ '+l;$('hI').inputMode='text';
+  $('hI').hidden=$('hN').hidden=false;$('hN').textContent='Tên lô cần xóa';$('hI').inputMode='text';
   hOK=v=>{if(v.toUpperCase()!==l)return false;db.lo[l]={};doi();if(l===db.cur.lo){xoaO();db.cur.hang=1;if(db.hai)db.hai=moHai(1,db.hai.hang.length)}luuMay();tin('Đã xóa số liệu lô '+l);ve();return true};
 }
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
