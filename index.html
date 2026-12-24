@@ -54,6 +54,7 @@ dialog h2{margin:0 0 6px;font-size:21px}
 dialog p{margin:0 0 10px;font-size:16px;color:#46554a}
 dialog input{width:100%;font-size:22px;padding:10px;border:2px solid #9aa996;border-radius:10px;background:#fff}
 dialog .chinh{width:100%;min-height:54px;margin-top:10px;background:#15803d;color:#fff;font-weight:700;font-size:19px}
+dialog .giam{background:#b45309}
 dialog .nhe{width:100%;min-height:48px;margin-top:8px;background:#e7ece4;font-weight:600}
 dialog .do{width:100%;min-height:48px;margin-top:18px;background:#fff;color:#b91c1c;border:1px solid #b91c1c;font-weight:600}
 #chon{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
@@ -69,8 +70,8 @@ dialog .vua{width:100%;min-height:48px;margin-top:8px;background:#dcefdc;color:#
 #hVe{position:sticky;top:-16px;z-index:2;display:flex;gap:8px;margin:-16px -16px 10px;padding:10px 16px;background:#fff;border-bottom:1px solid #cbd5c8}
 #hVe[hidden]{display:none}
 #hVe button{flex:1;min-height:46px;background:#e7ece4;font-size:16px;font-weight:700}
-#hVe #hNha{flex:2;background:#14532d;color:#fff}
-#bang{max-height:38vh;overflow:auto}
+#hVe #hLai{background:#14532d;color:#fff}
+#bang{max-height:31vh;overflow:auto}
 #bang table{width:100%;border-collapse:collapse}
 #bang th{position:sticky;top:0;z-index:1;background:#14532d;color:#fff;font-size:16px;padding:8px 4px}
 #bang td{border-bottom:1px solid #cbd5c8;padding:3px}
@@ -87,9 +88,9 @@ dialog .vua{width:100%;min-height:48px;margin-top:8px;background:#dcefdc;color:#
 #bang input.xem{background:#ffe2b8;border:2px solid #b45309}
 #viec #bHai[aria-pressed=true]{background:#14532d;color:#fff}
 #dau button.cho{background:#fff;color:#14532d;box-shadow:inset 0 0 0 2px #9aa996}
-.hang2 #dau button.dang{background:#6d28d9}
-.hang2 #o button.on{border-color:#6d28d9}
-.hang2 #luu:not(.canh){background:#6d28d9}
+.hang2 #dau button.dang{background:#0369a1}
+.hang2 #o button.on{border-color:#0369a1}
+.hang2 #luu:not(.canh){background:#0369a1}
 .hang3 #dau button.dang{background:#be185d}
 .hang3 #o button.on{border-color:#be185d}
 .hang3 #luu:not(.canh){background:#be185d}
@@ -97,6 +98,7 @@ dialog .vua{width:100%;min-height:48px;margin-top:8px;background:#dcefdc;color:#
 #dau.ba b{font-size:20px;line-height:1.3}
 #dau.ba small{font-size:12px;white-space:nowrap}
 #chon select{min-height:48px;min-width:0;width:100%;font:inherit;font-size:18px;font-weight:700;color:#14532d;background:#dcefdc;border:1px solid #15803d;border-radius:10px;padding:0 6px}
+#chon .don{grid-column:1/-1;min-height:44px;font-size:16px;background:#fff;color:#14532d;border:1px solid #15803d}
 #chon .rong{grid-column:span 2}
 #chon small{display:block;font-size:13px;font-weight:400}
 </style>
@@ -126,7 +128,7 @@ dialog .vua{width:100%;min-height:48px;margin-top:8px;background:#dcefdc;color:#
   <button id="luu">Tiếp: H</button>
 </div>
 <dialog id="hop">
-  <div id="hVe" hidden><button id="hLai">‹ Quay lại</button><button id="hNha">Về màn hình chính</button></div>
+  <div id="hVe" hidden><button id="hLai">‹ Quay lại</button></div>
   <h2 id="hT"></h2><p id="hP"></p>
   <div id="chon"></div>
   <form id="hF"><div id="bang"></div><div id="hO"></div><input id="hI" autocomplete="off" aria-labelledby="hT"><button class="chinh" id="hOk"></button></form>
@@ -170,7 +172,7 @@ function hang(){
 // Số cây kế tiếp sau cây k theo hướng đang đi (db.lui: đi lùi 3, 2, 1). 0 nghĩa là đã tới đầu hàng.
 const huong=r=>r&&r.lui!=null?r.lui:!!db.lui;
 function ke(r,k){do{k+=huong(r)?-1:1}while(k>0&&r.t[k]);r.n=Math.max(k,0)}
-const hetCay=r=>{if(sua!=null||r.n>0)return false;tin('Đã tới cây 1. Bấm ô Hàng để sang hàng kế',true);return true};
+const hetCay=r=>{if(sua!=null||r.n>0)return false;tin('Đã tới cây 1. Bấm ô Hàng để đổi hàng',true);return true};
 function tin(s,canh){$('tin').textContent=s||'';$('tin').className=canh?'canh':''}
 function xoaO(){
   d='';h='';loai='';o='D';sua=null;xacNhan=false;nhay=false;db.nhap=null;
@@ -262,7 +264,7 @@ function luu(){
   const n=r.n;doi();
   if(sua==null)ke(r,k);
   if(!luuMay()){if(cu)r.t[k]=cu;else delete r.t[k];r.n=n;return}
-  xoaO();luuMay();tin('Đã lưu '+(db.hai?'hàng '+db.cur.hang+', ':'')+'cây '+k+(ten?' ('+ten.toLowerCase()+')':'')+(r.n?'':'. Bấm ô Hàng để sang hàng kế'));ve();$('ds').scrollTop=0;
+  xoaO();luuMay();tin('Đã lưu '+(db.hai?'hàng '+db.cur.hang+', ':'')+'cây '+k+(ten?' ('+ten.toLowerCase()+')':'')+(r.n?'':'. Bấm ô Hàng để đổi hàng'));ve();$('ds').scrollTop=0;
   if(navigator.vibrate)navigator.vibrate(30);
 }
 for(const c of ['1','2','3','4','5','6','7','8','9',',','0','⌫']){
@@ -392,7 +394,7 @@ function moHop(t,p,{ve=null,chon=[],bang=null,dong=null,o3=[],nhap=null,ok='',xo
     const b=document.createElement('button');b.textContent=c.t;b.className=c.cl||(c.on?'on':'');
     const s=document.createElement('small');s.textContent=c.s;b.append(s);b.onclick=()=>{$('hop').close();c.f()};$('chon').append(b);
   }
-  veTruoc=ve;$('hVe').hidden=!ve;$('hLai').hidden=ve===true;$('hDong').hidden=!!ve;truocDong=dong;$('bang').replaceChildren(...(bang?[bang]:[]));$('bang').scrollTop=0;
+  veTruoc=ve;$('hVe').hidden=!ve;$('hDong').hidden=!!ve;truocDong=dong;$('bang').replaceChildren(...(bang?[bang]:[]));$('bang').scrollTop=0;
   $('hO').replaceChildren(...o3.map(c=>{const l=document.createElement('label'),i=document.createElement('input');l.textContent=c.nhan;i.value=c.gt;i.autocomplete='off';i.inputMode=c.so?'numeric':'text';l.append(i);return l}));
   $('hI').hidden=!nhap;$('hI').value='';$('hOk').hidden=!ok;$('hOk').textContent=ok;
   if(nhap){$('hI').placeholder=nhap.goi;$('hI').inputMode=nhap.so?'numeric':'text'}
@@ -404,8 +406,7 @@ function moHop(t,p,{ve=null,chon=[],bang=null,dong=null,o3=[],nhap=null,ok='',xo
 $('hF').onsubmit=e=>{e.preventDefault();if(hOK&&hOK($('hI').value.trim()))$('hop').close()};
 $('hDong').onclick=()=>{if(!truocDong||truocDong())$('hop').close()};
 $('hop').addEventListener('cancel',e=>{if(truocDong&&!truocDong())e.preventDefault()});
-$('hLai').onclick=()=>{if(truocDong&&!truocDong())return;const f=veTruoc;$('hop').close();f()};
-$('hNha').onclick=()=>{if(truocDong&&!truocDong())return;$('hop').close();if(sua!=null)$('bHet').click()};
+$('hLai').onclick=()=>{if(truocDong&&!truocDong())return;const f=veTruoc;$('hop').close();if(f!==true)f()};
 function hoi(t,p,ok,f,ve){moHop(t,p,{ok,xong:f,ve})}
 const nguyen=s=>/^\d{1,3}$/.test(s)&&+s>0?+s:null;
 
@@ -428,10 +429,10 @@ $('bLo').onclick=()=>{
 function moHang(){
   if(!db.cur.lo){$('bLo').onclick();return}
   if(dangDo())return;
-  const L=db.lo[db.cur.lo],ke2=(db.hai?Math.max(...db.hai.hang):db.cur.hang)+1;
+  const L=db.lo[db.cur.lo];
   const hs=Object.keys(L).map(Number).filter(k=>Object.keys(L[k].t).length).sort((a,b)=>a-b);
   moHop('Hàng của lô '+db.cur.lo,hs.length?'Bấm hàng cũ để xem, sửa, hoặc gõ số hàng khác.':'Gõ số hàng muốn đo.',{
-    chon:[{t:'Sang hàng '+ke2,s:db.hai?'thay cho hàng '+db.cur.hang+' vừa xong':'hàng kế tiếp',cl:'ke',f:()=>sangHang(ke2)},...(db.hai?[{t:'Đổi số cây',s:'hoặc bỏ qua chỗ không có cây',cl:'ke',f:moCay}]:[]),...hs.map(k=>({t:k,s:Object.keys(L[k].t).length+' cây',on:k===db.cur.hang,f:()=>sangHang(k)}))],
+    chon:hs.map(k=>({t:k,s:Object.keys(L[k].t).length+' cây',on:k===db.cur.hang,f:()=>sangHang(k)})),
     nhap:{goi:'Số hàng',so:1},ok:'Đến hàng này',xong:v=>{const n=nguyen(v);if(!n)return false;sangHang(n);return true}});
 }
 $('bHang').onclick=()=>bamO(0);$('bCay').onclick=()=>bamO(1);$('bBa').onclick=()=>bamO(2);
@@ -520,6 +521,36 @@ function suaHang(g,l=db.cur.lo,tb){
     s.value=gt;s.onchange=()=>{if(khac().length){s.value=gt;$('hP').textContent='Có ô vừa sửa, bấm Lưu trước.';return}f(s.value)};$('chon').append(s);return s};
   chonO(Object.keys(db.lo).filter(dem).sort(xep).map(x=>[x,'Lô '+x]),l,'',x=>moXem(x)).setAttribute('aria-label','Xem lô');
   chonO(hangCo(l).map(x=>[x,'Hàng '+x+' ('+Object.keys(db.lo[l][x].t).length+' cây)']),g,'rong',x=>suaHang(+x,l)).setAttribute('aria-label','Xem hàng');
+  const nd=o('button','Tăng / giảm số cây hàng loạt');nd.className='don';nd.onclick=()=>{if(khac().length){$('hP').textContent='Có ô vừa sửa, bấm Lưu trước.';return}moDon(l,g)};$('chon').append(nd);
+}
+// Đôn số cây: mọi cây trong khung a–b cùng tăng hoặc giảm s số. Không ghi đè cây nằm ngoài khung.
+function moDon(l,g){
+  const r=db.lo[l][g],co=Object.keys(r.t).map(Number).sort((x,y)=>x-y);
+  const doc=()=>[...$('hO').querySelectorAll('input')].map(i=>nguyen(i.value.trim()));
+  const don=dau=>{
+    const [a,b,m]=doc(),bao=s=>{$('hop').scrollTop=0;$('hP').textContent=s};
+    if(!a||!b||!m)return bao('Các ô phải là số từ 1 đến 999.');
+    if(a>b)return bao('Ô Từ cây phải nhỏ hơn hoặc bằng ô Đến cây.');
+    const s=dau*m,ks=co.filter(k=>k>=a&&k<=b);
+    if(!ks.length)return bao('Từ cây '+a+' đến cây '+b+' chưa có số liệu.');
+    if(ks[0]+s<1)return bao('Cây '+ks[0]+' không giảm '+m+' số được, số cây nhỏ nhất là 1.');
+    if(ks[ks.length-1]+s>999)return bao('Số cây lớn nhất là 999.');
+    const tr=ks.map(k=>k+s).filter(k=>r.t[k]&&(k<a||k>b));
+    if(tr.length)return bao('Cây '+tr.slice(0,5).join(', ')+(tr.length>5?'…':'')+' nằm ngoài khung và đã có số liệu. Chọn khung rộng hơn, để khỏi ghi đè.');
+    const t0=r.t,n0=r.n,v0=db.v,t={},vua=r.n+(huong(r)?1:-1);
+    for(const k of co)t[k>=a&&k<=b?k+s:k]=t0[k];
+    r.t=t;if(vua>=a&&vua<=b)r.n=Math.max(0,r.n+s);
+    if(r.n&&t[r.n])ke(r,r.n);
+    doi();if(!luuMay()){r.t=t0;r.n=n0;db.v=v0;return}
+    ve();suaHang(g,l,'Đã '+(s>0?'tăng':'giảm')+' '+ks.length+' cây: '+ks[0]+'–'+ks[ks.length-1]+' thành '+(ks[0]+s)+'–'+(ks[ks.length-1]+s)+'.');
+  };
+  moHop('Tăng / giảm số cây','Hàng '+g+', lô '+l+'. Mọi cây trong khung cùng đổi số, vanh và H giữ nguyên.',{ve:()=>suaHang(g,l),
+    o3:[{nhan:'Từ cây',gt:co[0],so:1},{nhan:'Đến cây',gt:co[co.length-1],so:1},{nhan:'Mấy số',gt:1,so:1}],
+    nut:[{c:'chinh',f:()=>don(1)},{c:'chinh giam',f:()=>don(-1)}]});
+  const nhan=()=>{const [a,b,m]=doc(),dc=a&&b&&m&&a<=b;[1,-1].forEach((x,i)=>{
+    $('hNut').children[i].textContent=(x>0?'Tăng lên':'Giảm xuống')+(dc&&a+x*m>0?': '+a+'–'+b+' thành '+(a+x*m)+'–'+(b+x*m):'')})};
+  for(const i of $('hO').querySelectorAll('input')){i.oninput=nhan;i.onfocus=()=>i.select()}
+  nhan();
 }
 const hangCo=l=>Object.keys(db.lo[l]).map(Number).filter(k=>Object.keys(db.lo[l][k].t).length).sort((a,b)=>a-b);
 function moXem(l){
