@@ -38,7 +38,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #1d4ed8;outline-offse
 #ds button{flex:none;display:grid;grid-template-columns:1fr 1.2fr 1.2fr 1fr;padding:9px 12px;text-align:left;font-size:17px;font-variant-numeric:tabular-nums}
 #ds button.sua{outline:3px solid #b45309;outline-offset:-3px}
 #ds p{margin:8px;text-align:center;color:#46554a}
-#phu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+#phu{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
 #phu button{min-height:44px;padding:2px 4px;font-size:15px;line-height:1.15;font-weight:600;border:1px solid #b9c5b6}
 #phim{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 #phim button{height:clamp(40px,7vh,60px);font-size:27px;font-weight:600}
@@ -58,6 +58,25 @@ dialog .do{width:100%;min-height:48px;margin-top:18px;background:#fff;color:#b91
 #chon button.on{background:#14532d;color:#fff}
 #hO{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 #hO label{font-size:15px;color:#46554a}
+#chon .ke{grid-column:1/-1;background:#15803d;color:#fff}
+#chon .dam{background:#14532d;color:#fff}
+#viec #bSua{background:#b45309;border-color:#b45309;color:#fff}
+#phu #bHuong{background:#dcefdc;border-color:#15803d;color:#14532d;font-weight:700}
+dialog .vua{width:100%;min-height:48px;margin-top:8px;background:#dcefdc;color:#14532d;border:1px solid #15803d;font-weight:700}
+#hVe{position:sticky;top:-16px;z-index:2;display:flex;gap:8px;margin:-16px -16px 10px;padding:10px 16px;background:#fff;border-bottom:1px solid #cbd5c8}
+#hVe[hidden]{display:none}
+#hVe button{flex:1;min-height:46px;background:#e7ece4;font-size:16px;font-weight:700}
+#hVe #hNha{flex:2;background:#14532d;color:#fff}
+#bang{max-height:46vh;overflow:auto}
+#bang table{width:100%;border-collapse:collapse}
+#bang th{position:sticky;top:0;z-index:1;background:#14532d;color:#fff;font-size:16px;padding:8px 4px}
+#bang td{border-bottom:1px solid #cbd5c8;padding:3px}
+#bang tr:nth-child(even) td{background:#f3f5f1}
+#bang td:first-child{width:27%}
+#bang td button{width:100%;min-height:42px;background:#e7ece4;font-size:19px;font-weight:700}
+#bang input{padding:7px 4px;font-size:20px;text-align:center;border-width:1px;border-radius:6px}
+#bang input.doi{border:2px solid #1d4ed8;font-weight:700}
+#bang input.xem{background:#ffe2b8;border:2px solid #b45309}
 #chon small{display:block;font-size:13px;font-weight:400}
 </style>
 </head>
@@ -85,9 +104,10 @@ dialog .do{width:100%;min-height:48px;margin-top:18px;background:#fff;color:#b91
   <button id="luu">Tiếp: H</button>
 </div>
 <dialog id="hop">
+  <div id="hVe" hidden><button id="hLai">‹ Quay lại</button><button id="hNha">Về màn hình chính</button></div>
   <h2 id="hT"></h2><p id="hP"></p>
   <div id="chon"></div>
-  <form id="hF"><div id="hO"></div><input id="hI" autocomplete="off" aria-labelledby="hT"><button class="chinh" id="hOk"></button></form>
+  <form id="hF"><div id="bang"></div><div id="hO"></div><input id="hI" autocomplete="off" aria-labelledby="hT"><button class="chinh" id="hOk"></button></form>
   <div id="hNut"></div>
   <button class="nhe" id="hDong">Đóng</button>
 </dialog>
@@ -124,7 +144,7 @@ function hang(){
 }
 // Số cây kế tiếp sau cây k theo hướng đang đi (db.lui: đi lùi 3, 2, 1). 0 nghĩa là đã tới đầu hàng.
 function ke(r,k){do{k+=db.lui?-1:1}while(k>0&&r.t[k]);r.n=Math.max(k,0)}
-const hetCay=r=>{if(sua!=null||r.n>0)return false;tin('Đã tới cây 1. Bấm Hết hàng, hoặc bấm ô Cây để chọn số khác',true);return true};
+const hetCay=r=>{if(sua!=null||r.n>0)return false;tin('Đã tới cây 1. Bấm ô Hàng để sang hàng kế',true);return true};
 function tin(s,canh){$('tin').textContent=s||'';$('tin').className=canh?'canh':''}
 function xoaO(){
   d='';h='';o='D';sua=null;xacNhan=false;db.nhap=null;
@@ -150,6 +170,7 @@ function ve(){
   $('luu').textContent=xacNhan?'Đúng rồi, vẫn lưu':o==='D'&&h===''?'Tiếp: H':sua!=null?'Lưu sửa cây '+sua:'Lưu, sang cây kế';
   $('luu').className=xacNhan?'canh':'';
   $('bBo').textContent=sua!=null?'Xóa cây '+sua:'Không có cây';
+  $('bBo').hidden=$('bHet').hidden=sua==null;
   $('bHuong').textContent=sua!=null?'Đổi lô, hàng, cây':db.lui?'Số cây: lùi ▼':'Số cây: tăng ▲';
   $('bHet').textContent=sua!=null?'Thôi, không sửa':'Hết hàng';
   $('vGui').textContent=!tong()?'chưa có số':daGui()?'đã gửi '+db.gui.luc:'chưa gửi';
@@ -193,7 +214,7 @@ function luu(){
   const n=r.n;doi();
   if(sua==null)ke(r,k);
   if(!luuMay()){if(cu)r.t[k]=cu;else delete r.t[k];r.n=n;return}
-  xoaO();luuMay();tin('Đã lưu cây '+k+(y<CUT?' (cụt đọt)':'')+(r.n?'':'. Hết hàng'));ve();$('ds').scrollTop=0;
+  xoaO();luuMay();tin('Đã lưu cây '+k+(y<CUT?' (cụt đọt)':'')+(r.n?'':'. Bấm ô Hàng để sang hàng kế'));ve();$('ds').scrollTop=0;
   if(navigator.vibrate)navigator.vibrate(30);
 }
 for(const c of ['1','2','3','4','5','6','7','8','9',',','0','⌫']){
@@ -216,15 +237,16 @@ $('bBo').onclick=()=>{
 };
 // Sửa chỗ ghi của số đo: một cây (l,g,k), cả hàng (l,g) hoặc cả lô (l). Không bao giờ ghi đè cây đã có.
 let dsLo=null;
-function doiCho(l,g,k){
+function doiCho(l,g,k,sau){
+  const xongRoi=()=>{if(sau)setTimeout(sau);return true};
   const o3=[{nhan:'Lô',gt:l}];if(g)o3.push({nhan:'Hàng',gt:g,so:1});if(k)o3.push({nhan:'Cây',gt:k,so:1});
   let moi=null;
-  moHop(k?'Sửa chỗ ghi của cây '+k:g?'Sửa lô, số hàng của hàng '+g:'Sửa tên lô '+l,'Sửa ô bị ghi sai rồi bấm Đổi. Vanh và H giữ nguyên.',{o3,ok:'Đổi',xong:()=>{
+  moHop(k?'Sửa chỗ ghi của cây '+k:g?'Sửa lô, số hàng của hàng '+g:'Sửa tên lô '+l,'Sửa ô bị ghi sai rồi bấm Đổi. Vanh và H giữ nguyên.',{ve:sau||(k?true:g?()=>suaHang(g):()=>$('bSua').click()),o3,ok:'Đổi',xong:()=>{
     const v=[...$('hO').querySelectorAll('input')].map(i=>i.value.trim()),l2=v[0].toUpperCase(),g2=g?nguyen(v[1]):null,k2=k?nguyen(v[2]):null;
     const bao=s=>{$('hP').textContent=s;return false};
     if(!TEN_LO.test(l2))return bao('Tên lô chưa đúng.');
     if(g&&!g2||k&&!k2)return bao('Số hàng, số cây phải từ 1 đến 999.');
-    if(l2===l&&(!g||g2===g)&&(!k||k2===k))return true;
+    if(l2===l&&(!g||g2===g)&&(!k||k2===k))return xongRoi();
     if(!Object.hasOwn(db.lo,l2)&&moi!==l2){moi=l2;return bao('Lô '+l2+' chưa có trong danh sách. Đúng tên thì bấm Đổi lần nữa để tạo lô.')}
     const A=db.lo[l],B=db.lo[l2]||{},hs=(g?[g]:Object.keys(A).map(Number)).filter(x=>Object.keys(A[x].t).length);
     const cac=hs.map(x=>({x,y:g?g2:x,ks:k?[k]:Object.keys(A[x].t).map(Number)}));
@@ -239,7 +261,8 @@ function doiCho(l,g,k){
     doi();xoaO();
     if(!k&&db.cur.lo===l&&(!g||db.cur.hang===g)){db.cur.lo=l2;if(g)db.cur.hang=g2}
     if(db.cur.lo!==l&&dsLo&&!dsLo.includes(l)&&!dem(l))delete db.lo[l];
-    luuMay();tin('Đã chuyển '+n+' cây sang lô '+l2+(g?', hàng '+g2:'')+(k?', cây '+k2:''));ve();return true}});
+    luuMay();tin('Đã chuyển '+n+' cây sang lô '+l2+(g?', hàng '+g2:'')+(k?', cây '+k2:''));ve();return xongRoi()},
+    nut:sau?[{c:'do',t:'Xóa cây '+k,f:()=>hoi('Xóa cây '+k+'?','Số đo của cây này sẽ mất.','Xóa cây '+k,()=>{delete db.lo[l][g].t[k];doi();luuMay();tin('Đã xóa cây '+k);ve();return xongRoi()},()=>doiCho(l,g,k,sau))}]:[]});
 }
 function doiCay(){
   const [x,y]=hang().t[sua];
@@ -275,12 +298,15 @@ $('bHet').onclick=()=>{
   sangHang(db.cur.hang+1);
 };
 
-function moHop(t,p,{chon=[],o3=[],nhap=null,ok='',xong=null,nut=[]}){
+let veTruoc=null; // hộp trong mục Sửa: nút Quay lại mở hộp trước đó
+let truocDong=null; // hỏi trước khi đóng hộp còn số chưa lưu
+function moHop(t,p,{ve=null,chon=[],bang=null,dong=null,o3=[],nhap=null,ok='',xong=null,nut=[]}){
   $('hT').textContent=t;$('hP').textContent=p;$('chon').replaceChildren();$('hNut').replaceChildren();
   for(const c of chon){
-    const b=document.createElement('button');b.textContent=c.t;if(c.on)b.className='on';
+    const b=document.createElement('button');b.textContent=c.t;b.className=c.cl||(c.on?'on':'');
     const s=document.createElement('small');s.textContent=c.s;b.append(s);b.onclick=()=>{$('hop').close();c.f()};$('chon').append(b);
   }
+  veTruoc=ve;$('hVe').hidden=!ve;$('hLai').hidden=ve===true;$('hDong').hidden=!!ve;truocDong=dong;$('bang').replaceChildren(...(bang?[bang]:[]));$('bang').scrollTop=0;
   $('hO').replaceChildren(...o3.map(c=>{const l=document.createElement('label'),i=document.createElement('input');l.textContent=c.nhan;i.value=c.gt;i.autocomplete='off';i.inputMode=c.so?'numeric':'text';l.append(i);return l}));
   $('hI').hidden=!nhap;$('hI').value='';$('hOk').hidden=!ok;$('hOk').textContent=ok;
   if(nhap){$('hI').placeholder=nhap.goi;$('hI').inputMode=nhap.so?'numeric':'text'}
@@ -290,8 +316,11 @@ function moHop(t,p,{chon=[],o3=[],nhap=null,ok='',xong=null,nut=[]}){
   if(document.activeElement.tagName==='INPUT')document.activeElement.blur();
 }
 $('hF').onsubmit=e=>{e.preventDefault();if(hOK&&hOK($('hI').value.trim()))$('hop').close()};
-$('hDong').onclick=()=>$('hop').close();
-function hoi(t,p,ok,f){moHop(t,p,{ok,xong:f})}
+$('hDong').onclick=()=>{if(!truocDong||truocDong())$('hop').close()};
+$('hop').addEventListener('cancel',e=>{if(truocDong&&!truocDong())e.preventDefault()});
+$('hLai').onclick=()=>{if(truocDong&&!truocDong())return;const f=veTruoc;$('hop').close();f()};
+$('hNha').onclick=()=>{if(truocDong&&!truocDong())return;$('hop').close();if(sua!=null)$('bHet').click()};
+function hoi(t,p,ok,f,ve){moHop(t,p,{ok,xong:f,ve})}
 const nguyen=s=>/^\d{1,3}$/.test(s)&&+s>0?+s:null;
 
 $('bLo').onclick=()=>{
@@ -316,14 +345,15 @@ $('bHang').onclick=()=>{
   const L=db.lo[db.cur.lo];
   const hs=Object.keys(L).map(Number).filter(k=>Object.keys(L[k].t).length).sort((a,b)=>a-b);
   moHop('Hàng của lô '+db.cur.lo,hs.length?'Bấm hàng cũ để xem, sửa, hoặc gõ số hàng khác.':'Gõ số hàng muốn đo.',{
-    chon:hs.map(k=>({t:k,s:Object.keys(L[k].t).length+' cây',on:k===db.cur.hang,f:()=>sangHang(k)})),
+    chon:[{t:'Sang hàng '+(db.cur.hang+1),s:'hàng kế tiếp',cl:'ke',f:()=>sangHang(db.cur.hang+1)},...hs.map(k=>({t:k,s:Object.keys(L[k].t).length+' cây',on:k===db.cur.hang,f:()=>sangHang(k)}))],
     nhap:{goi:'Số hàng',so:1},ok:'Đến hàng này',xong:v=>{const n=nguyen(v);if(!n)return false;sangHang(n);return true}});
 };
 $('bCay').onclick=()=>{
   if(!db.cur.lo){$('bLo').onclick();return}
   if(sua!=null){doiCay();return}
   if(dangDo())return;
-  moHop('Đến cây số','Dùng khi muốn nhảy tới một số cây khác trong hàng.',{nhap:{goi:'Số cây',so:1},ok:'Đến cây này',xong:v=>{
+  const q=hang(),kt=q.n;
+  moHop('Đến cây số','Gõ số cây muốn nhảy tới, hoặc bỏ qua chỗ không có cây.',{chon:kt?[{t:'Bỏ qua cây '+kt,s:'chỗ này không có cây',cl:'ke',f:()=>{ke(q,kt);luuMay();tin('Bỏ qua cây '+kt);ve()}}]:[],nhap:{goi:'Số cây',so:1},ok:'Đến cây này',xong:v=>{
     const n=nguyen(v),r=hang();if(!n)return false;
     if(r.t[n])moSua(db.cur.hang,n);
     else{r.n=n;luuMay();tin('Cây '+n)}
@@ -350,21 +380,54 @@ $('nhap').onclick=()=>{
   if(!luuMay())return;
   tin('Đã lưu nháp '+tong()+' cây'+(daGui()?'':'. Chưa gửi'));
 };
+// Bảng sửa cả hàng: gõ thẳng vào ô, bấm Lưu một lần. Bấm số cây để đổi lô, hàng, cây hoặc xóa.
 function suaHang(g){
-  const L=db.lo[db.cur.lo],t=L[g].t;
-  moHop('Lô '+db.cur.lo+', hàng '+g,'Bấm vào cây cần sửa. Số nhỏ là vanh và H.',{
-    chon:Object.keys(t).map(Number).sort((a,b)=>a-b).map(k=>({t:k,s:vn(t[k][0])+' | '+vn(t[k][1]),f:()=>moSua(g,k)})),
-    nut:[{c:'nhe',t:'Ghi nhầm lô hoặc số hàng: đổi cả hàng '+g,f:()=>doiCho(db.cur.lo,g)}]});
+  const l=db.cur.lo,t=db.lo[l][g].t,bang=document.createElement('table'),ds=[];let chac='',bo=false;
+  const o=(e,chu)=>{const x=document.createElement(e);if(chu!=null)x.textContent=chu;return x};
+  const dau=bang.createTHead().insertRow();for(const s of ['Cây','Vanh','H'])dau.append(o('th',s));
+  const than=bang.createTBody(),khac=()=>ds.filter(x=>x.v.value!==x.v0||x.h.value!==x.h0);
+  for(const k of Object.keys(t).map(Number).sort((a,b)=>a-b)){
+    const r=than.insertRow(),nut=o('button',k);nut.type='button';
+    nut.onclick=()=>{if(khac().length){$('hP').textContent='Có ô vừa sửa, bấm Lưu trước.';return}
+      doiCho(l,g,k,()=>{const R=db.cur.lo===l&&db.lo[l]&&db.lo[l][g];if(R&&Object.keys(R.t).length)suaHang(g)})};
+    r.insertCell().append(nut);
+    const [v0,h0]=[t[k][0]==null?'':vn(t[k][0]),vn(t[k][1])],x={k,v0,h0};
+    for(const [ten,gt] of [['v',v0],['h',h0]]){
+      const i=o('input');i.value=gt;i.inputMode='decimal';i.autocomplete='off';i.setAttribute('aria-label',(ten==='v'?'Vanh':'H')+' cây '+k);
+      i.onfocus=()=>i.select();i.oninput=()=>{i.className=i.value!==gt?'doi':'';bo=false};
+      x[ten]=i;r.insertCell().append(i);
+    }
+    ds.push(x);
+  }
+  moHop('Lô '+l+', hàng '+g,'Bấm vào ô Vanh hoặc H để sửa. Bấm số cây để đổi lô, hàng, cây hoặc xóa.',{ve:()=>$('bSua').click(),bang,ok:'Lưu',
+    dong:()=>{if(bo||!khac().length)return true;bo=true;$('hop').scrollTop=0;$('hP').textContent='Có ô chưa lưu. Bấm Lưu, hoặc bấm thoát lần nữa để bỏ.';return false},
+    xong:()=>{
+      const dung=s=>/^\d{1,4}([.,]\d{1,2})?$/.test(s),ghi=[],xem=[];
+      for(const x of khac()){
+        const v=x.v.value.trim(),h=x.h.value.trim(),bao=(i,s)=>{i.className='xem';i.focus();$('hP').textContent='Cây '+x.k+': '+s;return false};
+        if(!dung(h)||!so(h))return bao(x.h,'H chưa đúng.');
+        if(v===''?!(so(h)<CUT):!dung(v)||!so(v))return bao(x.v,v===''?'chưa có vanh.':'vanh chưa đúng.');
+        const a=v===''?null:so(v),b=so(h);
+        if(a!=null&&(a<MIN_V||a>MAX_V)){x.v.className='xem';xem.push('cây '+x.k+' vanh '+vn(a))}
+        if(b>MAX_H){x.h.className='xem';xem.push('cây '+x.k+' H '+vn(b))}
+        ghi.push([x.k,[a,b]]);
+      }
+      if(!ghi.length)return true;
+      if(xem.length&&chac!==xem.join()){chac=xem.join();$('hP').textContent='Xem lại: '+xem.join(', ')+'. Đúng rồi thì bấm Lưu lần nữa.';return false}
+      const cu=ghi.map(([k])=>[k,t[k]]),v1=db.v;for(const [k,s] of ghi)t[k]=s;
+      doi();if(!luuMay()){for(const [k,s] of cu)t[k]=s;db.v=v1;return false}
+      tin('Đã sửa '+ghi.length+' cây ở hàng '+g);ve();return true},
+    nut:[{c:'vua',t:'Đổi lô hoặc số hàng của cả hàng '+g,f:()=>{if(khac().length){$('hP').textContent='Có ô vừa sửa, bấm Lưu trước.';return}doiCho(l,g)}}]});
 }
 $('bSua').onclick=()=>{
   if(!db.cur.lo){tin('Chọn lô trước',true);return}
   if(dangDo())return;
   const l=db.cur.lo,L=db.lo[l],hs=Object.keys(L).map(Number).filter(k=>Object.keys(L[k].t).length).sort((a,b)=>a-b);
   if(!hs.length){tin('Lô '+l+' chưa có cây nào để sửa',true);return}
-  moHop('Sửa lô '+l,'Chọn hàng có cây ghi sai. Sửa lô khác thì đổi lô trước.',{
-    chon:hs.map(k=>({t:'H'+k,s:Object.keys(L[k].t).length+' cây',on:k===db.cur.hang,f:()=>suaHang(k)})),
-    nut:[{c:'nhe',t:'Ghi nhầm lô: đổi cả lô '+l,f:()=>doiCho(l)},{c:'nhe',t:'Lưu file dự phòng vào máy',f:()=>taiVe(tep())},
-      {c:'do',t:'Xóa số liệu lô '+l+' trên máy',f:()=>{hoi('Xóa '+dem(l)+' cây của lô '+l+'?',(daGui()?'':'SỐ LIỆU CHƯA GỬI. ')+'Xóa rồi không lấy lại được. Gõ lại tên lô để xóa.','Xóa hẳn',null);xoaLo(l)}}]});
+  moHop('Sửa lô '+l,'Chọn hàng có cây ghi sai. Sửa lô khác thì đổi lô trước.',{ve:true,
+    chon:hs.map(k=>({t:'H'+k,s:Object.keys(L[k].t).length+' cây',cl:'dam',f:()=>suaHang(k)})),
+    nut:[{c:'vua',t:'Ghi nhầm lô: đổi cả lô '+l,f:()=>doiCho(l)},{c:'nhe',t:'Lưu file dự phòng vào máy',f:()=>taiVe(tep())},
+      {c:'do',t:'Xóa số liệu lô '+l+' trên máy',f:()=>{hoi('Xóa '+dem(l)+' cây của lô '+l+'?',(daGui()?'':'SỐ LIỆU CHƯA GỬI. ')+'Xóa rồi không lấy lại được. Gõ lại tên lô để xóa.','Xóa hẳn',null,()=>$('bSua').click());xoaLo(l)}}]});
 };
 function moGui(){
   if(GUI_URL&&!db.ten){moHop('Tên người đo','Để biết file của ai. Chỉ hỏi một lần, để trống cũng được.',{nhap:{goi:'Ví dụ: Khoa'},ok:'Tiếp',xong:v=>{db.ten=(v||'khong ten').slice(0,30);luuMay();setTimeout(moGui);return true}});return}
