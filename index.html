@@ -38,7 +38,10 @@ button:focus-visible,input:focus-visible{outline:3px solid #1d4ed8;outline-offse
 #ds button{flex:none;display:grid;grid-template-columns:1fr 1.2fr 1.2fr 1fr;padding:9px 12px;text-align:left;font-size:17px;font-variant-numeric:tabular-nums}
 #ds button.sua{outline:3px solid #b45309;outline-offset:-3px}
 #ds p{margin:8px;text-align:center;color:#46554a}
-#phu{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+#phu{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#phu button{grid-column:span 2}
+#phu.sua .loai{grid-column:span 3}
+#phu .loai[aria-pressed=true]{background:#b45309;border-color:#b45309;color:#fff}
 #phu button{min-height:44px;padding:2px 4px;font-size:15px;line-height:1.15;font-weight:600;border:1px solid #b9c5b6}
 #phim{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 #phim button{height:clamp(40px,7vh,60px);font-size:27px;font-weight:600}
@@ -72,7 +75,12 @@ dialog .vua{width:100%;min-height:48px;margin-top:8px;background:#dcefdc;color:#
 #bang th{position:sticky;top:0;z-index:1;background:#14532d;color:#fff;font-size:16px;padding:8px 4px}
 #bang td{border-bottom:1px solid #cbd5c8;padding:3px}
 #bang tr:nth-child(even) td{background:#f3f5f1}
-#bang td:first-child{width:27%}
+#bang td:first-child{width:19%}
+#bang td:nth-child(3){width:20%}
+#bang td:last-child{width:34%}
+#bang select{width:100%;min-height:42px;font:inherit;font-size:16px;color:inherit;background:#fff;border:1px solid #9aa996;border-radius:6px}
+#bang select.doi{border:2px solid #1d4ed8;font-weight:700}
+#bang select.xem{background:#ffe2b8;border:2px solid #b45309}
 #bang td button{width:100%;min-height:42px;background:#e7ece4;font-size:19px;font-weight:700}
 #bang input{padding:7px 4px;font-size:20px;text-align:center;border-width:1px;border-radius:6px}
 #bang input.doi{border:2px solid #1d4ed8;font-weight:700}
@@ -99,7 +107,7 @@ dialog .vua{width:100%;min-height:48px;margin-top:8px;background:#dcefdc;color:#
   </div>
   <div id="tin" role="status"></div>
   <div id="ds"></div>
-  <div id="phu"><button id="bBo">Không có cây</button><button id="bHuong"></button><button id="bHet">Hết hàng</button></div>
+  <div id="phu"><button class="loai" id="bCut">Cụt đọt</button><button class="loai" id="bKho">Cây khô</button><button id="bBo"></button><button id="bHuong"></button><button id="bHet"></button></div>
   <div id="phim"></div>
   <button id="luu">Tiếp: H</button>
 </div>
@@ -115,8 +123,8 @@ dialog .vua{width:100%;min-height:48px;margin-top:8px;background:#dcefdc;color:#
 'use strict';
 const $=i=>document.getElementById(i), KHOA='do-cay-v1';
 const MIN_V=15,MAX_V=220,MAX_H=15,CUT=2;
-// db.lo[tên lô][số hàng] = {n: cây kế tiếp, t: {số cây: [vanh,H]}}. Biến d và ô oD giữ vanh (cm); db.vanh=1: số đã là vanh
-let db={lo:{},cur:{lo:null,hang:1}}, d='',h='',o='D',sua=null,xacNhan=false,hOK=null,quay=null;
+// db.lo[tên lô][số hàng] = {n: cây kế tiếp, t: {số cây: [vanh,H,loại]}}; loại: 'C' cụt đọt, 'K' khô, không có là bình thường. Biến d và ô oD giữ vanh (cm); db.vanh=1: số đã là vanh
+let db={lo:{},cur:{lo:null,hang:1}}, d='',h='',loai='',o='D',sua=null,xacNhan=false,hOK=null,quay=null;
 // Địa chỉ Apps Script nhận file (may-nhan/Code.gs). Để trống thì nút Gửi mở bảng chia sẻ của điện thoại.
 let GUI_URL='https://script.google.com/macros/s/AKfycbw7DD6wU9qzoogrI3uoX7bqvD3g2fqZhTo7OxU1p0wM_CbDFP_PJeHGLHKttd5tAU4/exec';
 const TEN_LO=/^[\p{L}\p{N}][\p{L}\p{N} ._\/-]{0,19}$/u;
@@ -133,6 +141,8 @@ try{
 
 const so=s=>s===''?null:Number(s.replace(',','.'));
 const vn=x=>x==null?'–':String(x).replace('.',',');
+const LOAI={C:'Cụt đọt',K:'Khô'},kieu=c=>c[2]||(c[1]<CUT?'C':''); // H dưới 2 m thì tự là cụt đọt
+const cay=(x,y,l)=>l?[x,y,l]:[x,y];
 const dem=l=>Object.values(db.lo[l]).reduce((a,r)=>a+Object.keys(r.t).length,0);
 const tong=()=>Object.keys(db.lo).reduce((a,l)=>a+dem(l),0);
 const daGui=()=>!!db.gui&&db.gui.v===(db.v||0);
@@ -147,17 +157,17 @@ function ke(r,k){do{k+=db.lui?-1:1}while(k>0&&r.t[k]);r.n=Math.max(k,0)}
 const hetCay=r=>{if(sua!=null||r.n>0)return false;tin('Đã tới cây 1. Bấm ô Hàng để sang hàng kế',true);return true};
 function tin(s,canh){$('tin').textContent=s||'';$('tin').className=canh?'canh':''}
 function xoaO(){
-  d='';h='';o='D';sua=null;xacNhan=false;db.nhap=null;
+  d='';h='';loai='';o='D';sua=null;xacNhan=false;db.nhap=null;
   if(quay){db.cur.lo=quay.lo;db.cur.hang=quay.hang;quay=null}
 }
 // Sửa xong thì tự về đúng hàng đang đo dở (quay), không ghi nhầm hàng.
 function moSua(g,k){
   const cu={lo:db.cur.lo,hang:db.cur.hang};xoaO();db.cur.hang=g;
   if(cu.hang!==g)quay=cu;
-  const [x,y]=hang().t[k];sua=k;d=x==null?'':vn(x);h=vn(y);tin('Đang sửa hàng '+g+', cây '+k);ve();
+  const [x,y,l]=hang().t[k];sua=k;loai=l||'';d=x==null?'':vn(x);h=vn(y);tin('Đang sửa hàng '+g+', cây '+k);ve();
 }
 function dangDo(){
-  if(d!==''||h!==''||sua!=null){tin(sua!=null?'Đang sửa cây '+sua+', bấm Lưu trước':'Cây này chưa lưu, bấm Lưu hoặc xóa số',true);return true}
+  if(d!==''||h!==''||loai||sua!=null){tin(sua!=null?'Đang sửa cây '+sua+', bấm Lưu trước':'Cây này chưa lưu, bấm Lưu hoặc xóa số'+(loai?', bỏ chọn '+LOAI[loai]:''),true);return true}
   return false;
 }
 function ve(){
@@ -169,17 +179,18 @@ function ve(){
   $('oD').className=o==='D'?'on':'';$('oH').className=o==='H'?'on':'';
   $('luu').textContent=xacNhan?'Đúng rồi, vẫn lưu':o==='D'&&h===''?'Tiếp: H':sua!=null?'Lưu sửa cây '+sua:'Lưu, sang cây kế';
   $('luu').className=xacNhan?'canh':'';
-  $('bBo').textContent=sua!=null?'Xóa cây '+sua:'Không có cây';
+  $('bCut').setAttribute('aria-pressed',loai==='C');$('bKho').setAttribute('aria-pressed',loai==='K');
+  $('phu').className=sua!=null?'sua':'';$('bBo').textContent='Xóa cây '+sua;
   $('bBo').hidden=$('bHet').hidden=sua==null;
   $('bHuong').textContent=sua!=null?'Đổi lô, hàng, cây':db.lui?'Số cây: lùi ▼':'Số cây: tăng ▲';
-  $('bHet').textContent=sua!=null?'Thôi, không sửa':'Hết hàng';
+  $('bHet').textContent='Thôi, không sửa';
   $('vGui').textContent=!tong()?'chưa có số':daGui()?'đã gửi '+db.gui.luc:'chưa gửi';
   const ds=$('ds');ds.replaceChildren();
   const ks=r?Object.keys(r.t).map(Number).sort((a,b)=>db.lui?a-b:b-a):[];
   if(!ks.length){const p=document.createElement('p');p.textContent=r?'Hàng này chưa có cây nào':'Bấm ô Lô để bắt đầu';ds.append(p)}
   for(const k of ks){
     const b=document.createElement('button'),[x,y]=r.t[k];
-    for(const s of ['Cây '+k,'V '+vn(x),'H '+vn(y),y<CUT?'Cụt đọt':'Sửa']){const e=document.createElement('span');e.textContent=s;b.append(e)}
+    for(const s of ['Cây '+k,'V '+vn(x),'H '+vn(y),LOAI[kieu(r.t[k])]||'Sửa']){const e=document.createElement('span');e.textContent=s;b.append(e)}
     if(k===sua)b.className='sua';
     b.onclick=()=>{if(sua==null&&dangDo())return;const q=quay;quay=null;moSua(db.cur.hang,k);quay=q};
     ds.append(b);
@@ -202,19 +213,20 @@ function luu(){
   if(o==='D'&&h===''){o='H';ve();return}
   const x=so(d),y=so(h);
   if(!y){o='H';tin('Chưa có H',true);ve();return}
-  if(!x&&!(y<CUT)){o='D';tin('Chưa có vanh',true);ve();return}
+  if(!x&&!(y<CUT)&&loai!=='C'){o='D';tin('Chưa có vanh',true);ve();return}
   if(!xacNhan){
     const l=[];
     if(x&&(x<MIN_V||x>MAX_V))l.push('Vanh = '+vn(x)+' cm');
     if(y>MAX_H)l.push('H = '+vn(y)+' m');
+    if(loai==='C'&&y>=CUT)l.push('cụt đọt mà H = '+vn(y)+' m');
     if(l.length){xacNhan=true;tin('Xem lại: '+l.join(', ')+'. Có đúng không?',true);ve();return}
   }
   const k=sua??r.n,cu=r.t[k];
-  r.t[k]=[x||null,y];
+  r.t[k]=cay(x||null,y,loai);const ten=LOAI[kieu(r.t[k])];
   const n=r.n;doi();
   if(sua==null)ke(r,k);
   if(!luuMay()){if(cu)r.t[k]=cu;else delete r.t[k];r.n=n;return}
-  xoaO();luuMay();tin('Đã lưu cây '+k+(y<CUT?' (cụt đọt)':'')+(r.n?'':'. Bấm ô Hàng để sang hàng kế'));ve();$('ds').scrollTop=0;
+  xoaO();luuMay();tin('Đã lưu cây '+k+(ten?' ('+ten.toLowerCase()+')':'')+(r.n?'':'. Bấm ô Hàng để sang hàng kế'));ve();$('ds').scrollTop=0;
   if(navigator.vibrate)navigator.vibrate(30);
 }
 for(const c of ['1','2','3','4','5','6','7','8','9',',','0','⌫']){
@@ -226,6 +238,11 @@ addEventListener('keydown',e=>{
   else if(e.key==='Backspace')phim('⌫');else if(e.key==='Enter'){e.preventDefault();luu()}
 });
 $('oD').onclick=()=>{o='D';ve()};$('oH').onclick=()=>{o='H';ve()};$('luu').onclick=luu;
+for(const [i,l] of [['bCut','C'],['bKho','K']])$(i).onclick=()=>{
+  if(!db.cur.lo){tin('Chọn lô trước',true);return}
+  if(hetCay(hang()))return;
+  loai=loai===l?'':l;xacNhan=false;tin(loai?'Cây này: '+LOAI[l].toLowerCase()+'. Bấm lại để bỏ':'');ve();
+};
 $('bBo').onclick=()=>{
   const r=hang();if(!r){tin('Chọn lô trước',true);return}
   if(sua!=null){
@@ -265,8 +282,8 @@ function doiCho(l,g,k,sau){
     nut:sau?[{c:'do',t:'Xóa cây '+k,f:()=>hoi('Xóa cây '+k+'?','Số đo của cây này sẽ mất.','Xóa cây '+k,()=>{delete db.lo[l][g].t[k];doi();luuMay();tin('Đã xóa cây '+k);ve();return xongRoi()},()=>doiCho(l,g,k,sau))}]:[]});
 }
 function doiCay(){
-  const [x,y]=hang().t[sua];
-  if(d!==(x==null?'':vn(x))||h!==vn(y)){tin('Bấm Lưu sửa cây '+sua+' trước, rồi mới đổi lô, hàng, cây',true);return}
+  const [x,y,l]=hang().t[sua];
+  if(loai!==(l||'')||d!==(x==null?'':vn(x))||h!==vn(y)){tin('Bấm Lưu sửa cây '+sua+' trước, rồi mới đổi lô, hàng, cây',true);return}
   doiCho(db.cur.lo,db.cur.hang,sua);
 }
 function hoiLui(){
@@ -363,7 +380,7 @@ $('bCay').onclick=()=>{
 function dong(){
   const a=[];
   for(const l of Object.keys(db.lo).sort(xep))for(const g of Object.keys(db.lo[l]).map(Number).sort((x,y)=>x-y)){
-    const t=db.lo[l][g].t;for(const c of Object.keys(t).map(Number).sort((x,y)=>x-y))a.push([l,g,c,t[c][0]==null?'':vn(t[c][0]),vn(t[c][1])]);
+    const t=db.lo[l][g].t;for(const c of Object.keys(t).map(Number).sort((x,y)=>x-y))a.push([l,g,c,t[c][0]==null?'':vn(t[c][0]),vn(t[c][1]),LOAI[kieu(t[c])]||'']);
   }
   return a;
 }
@@ -376,7 +393,7 @@ function tep(){
 function taiVe(f){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 $('nhap').onclick=()=>{
   if(!db.cur.lo){tin('Chọn lô trước',true);return}
-  db.nhap=d!==''||h!==''?{d,h,o,sua,quay}:null;
+  db.nhap=d!==''||h!==''||loai?{d,h,loai,o,sua,quay}:null;
   if(!luuMay())return;
   tin('Đã lưu nháp '+tong()+' cây'+(daGui()?'':'. Chưa gửi'));
 };
@@ -384,33 +401,37 @@ $('nhap').onclick=()=>{
 function suaHang(g){
   const l=db.cur.lo,t=db.lo[l][g].t,bang=document.createElement('table'),ds=[];let chac='',bo=false;
   const o=(e,chu)=>{const x=document.createElement(e);if(chu!=null)x.textContent=chu;return x};
-  const dau=bang.createTHead().insertRow();for(const s of ['Cây','Vanh','H'])dau.append(o('th',s));
-  const than=bang.createTBody(),khac=()=>ds.filter(x=>x.v.value!==x.v0||x.h.value!==x.h0);
+  const dau=bang.createTHead().insertRow();for(const s of ['Cây','Vanh','H','Loại'])dau.append(o('th',s));
+  const than=bang.createTBody(),khac=()=>ds.filter(x=>x.v.value!==x.v0||x.h.value!==x.h0||x.l.value!==x.l0);
   for(const k of Object.keys(t).map(Number).sort((a,b)=>a-b)){
     const r=than.insertRow(),nut=o('button',k);nut.type='button';
     nut.onclick=()=>{if(khac().length){$('hP').textContent='Có ô vừa sửa, bấm Lưu trước.';return}
       doiCho(l,g,k,()=>{const R=db.cur.lo===l&&db.lo[l]&&db.lo[l][g];if(R&&Object.keys(R.t).length)suaHang(g)})};
     r.insertCell().append(nut);
-    const [v0,h0]=[t[k][0]==null?'':vn(t[k][0]),vn(t[k][1])],x={k,v0,h0};
+    const [v0,h0]=[t[k][0]==null?'':vn(t[k][0]),vn(t[k][1])],x={k,v0,h0,l0:kieu(t[k])};
     for(const [ten,gt] of [['v',v0],['h',h0]]){
       const i=o('input');i.value=gt;i.inputMode='decimal';i.autocomplete='off';i.setAttribute('aria-label',(ten==='v'?'Vanh':'H')+' cây '+k);
       i.onfocus=()=>i.select();i.oninput=()=>{i.className=i.value!==gt?'doi':'';bo=false};
       x[ten]=i;r.insertCell().append(i);
     }
+    const s=x.l=o('select');s.setAttribute('aria-label','Loại cây '+k);for(const [ma,chu] of [['','–'],...Object.entries(LOAI)]){const p=o('option',chu);p.value=ma;s.append(p)}
+    s.value=x.l0;s.onchange=()=>{s.className=s.value!==x.l0?'doi':'';bo=false};r.insertCell().append(s);
     ds.push(x);
   }
-  moHop('Lô '+l+', hàng '+g,'Bấm vào ô Vanh hoặc H để sửa. Bấm số cây để đổi lô, hàng, cây hoặc xóa.',{ve:()=>$('bSua').click(),bang,ok:'Lưu',
+  moHop('Lô '+l+', hàng '+g,'Bấm vào ô Vanh, H, Loại để sửa. Bấm số cây để đổi lô, hàng, cây hoặc xóa.',{ve:()=>$('bSua').click(),bang,ok:'Lưu',
     dong:()=>{if(bo||!khac().length)return true;bo=true;$('hop').scrollTop=0;$('hP').textContent='Có ô chưa lưu. Bấm Lưu, hoặc bấm thoát lần nữa để bỏ.';return false},
     xong:()=>{
       const dung=s=>/^\d{1,4}([.,]\d{1,2})?$/.test(s),ghi=[],xem=[];
       for(const x of khac()){
         const v=x.v.value.trim(),h=x.h.value.trim(),bao=(i,s)=>{i.className='xem';i.focus();$('hP').textContent='Cây '+x.k+': '+s;return false};
         if(!dung(h)||!so(h))return bao(x.h,'H chưa đúng.');
-        if(v===''?!(so(h)<CUT):!dung(v)||!so(v))return bao(x.v,v===''?'chưa có vanh.':'vanh chưa đúng.');
+        const ma=x.l.value===x.l0?t[x.k][2]||'':x.l.value;
+        if(v===''?!(so(h)<CUT)&&ma!=='C':!dung(v)||!so(v))return bao(x.v,v===''?'chưa có vanh.':'vanh chưa đúng.');
         const a=v===''?null:so(v),b=so(h);
         if(a!=null&&(a<MIN_V||a>MAX_V)){x.v.className='xem';xem.push('cây '+x.k+' vanh '+vn(a))}
         if(b>MAX_H){x.h.className='xem';xem.push('cây '+x.k+' H '+vn(b))}
-        ghi.push([x.k,[a,b]]);
+        if(ma==='C'&&b>=CUT){x.l.className='xem';xem.push('cây '+x.k+' cụt đọt mà H '+vn(b))}
+        ghi.push([x.k,cay(a,b,ma)]);
       }
       if(!ghi.length)return true;
       if(xem.length&&chac!==xem.join()){chac=xem.join();$('hP').textContent='Xem lại: '+xem.join(', ')+'. Đúng rồi thì bấm Lưu lần nữa.';return false}
@@ -466,7 +487,7 @@ function xoaLo(l){
   hOK=v=>{if(v.toUpperCase()!==l)return false;db.lo[l]={};doi();xoaO();db.cur.hang=1;luuMay();tin('Đã xóa số liệu lô '+l);ve();return true};
 }
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-if(db.nhap){const p=db.nhap,q=p.sua==null||(hang()&&hang().t[p.sua]);if(q){d=p.d;h=p.h;o=p.o;sua=p.sua;quay=p.quay;tin('Mở lại số đang gõ dở')}db.nhap=null}
+if(db.nhap){const p=db.nhap,q=p.sua==null||(hang()&&hang().t[p.sua]);if(q){d=p.d;h=p.h;loai=p.loai||'';o=p.o;sua=p.sua;quay=p.quay;tin('Mở lại số đang gõ dở')}db.nhap=null}
 // Bản cũ ghi ô D: hỏi một lần số cũ là vanh hay đường kính, để không tính sai gỗ.
 if(!db.vanh){
   const xongVanh=nhan=>{
