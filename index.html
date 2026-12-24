@@ -22,7 +22,11 @@ button:focus-visible,input:focus-visible{outline:3px solid #1d4ed8;outline-offse
 .tren{display:flex;gap:6px;align-items:center}
 .tren button{min-height:42px;padding:0 12px;font-size:16px;font-weight:700;background:#dcefdc;color:#14532d;white-space:nowrap}
 .tren .giua{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:18px;font-weight:700;text-align:center;color:#14532d}
-.tren button.giua{background:#14532d;color:#fff}
+#dau{display:flex;gap:6px}
+#dau button{flex:none;min-height:48px;padding:3px 8px;font-size:17px;line-height:1.15;font-weight:700;background:#dcefdc;color:#14532d}
+#dau .chon{flex:1;min-width:0;background:#14532d;color:#fff}
+#dau small{display:block;font-size:12px;font-weight:400;white-space:nowrap}
+#dau b{display:block;font-size:23px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #mChu{gap:10px;padding-left:14px;padding-right:14px;overflow:auto}
 #mChu .tren{justify-content:space-between;padding:8px 2px 0}
 #mChu .tren b{font-size:26px;color:#14532d}
@@ -124,7 +128,6 @@ dialog .vua{width:100%;min-height:48px;margin-top:8px;background:#dcefdc;color:#
 <section class="man" id="mChu">
   <header class="tren"><b>Đo cây</b><span id="cTen"></span></header>
   <button class="the" id="cTiep"><b id="cTiepT"></b><small id="cTiepS"></small></button>
-  <button class="the" id="cLo"><b>Chọn lô, hàng</b><small>Sang lô khác hoặc hàng khác</small></button>
   <div id="cSo" role="group" aria-label="Đo mấy hàng cùng lúc"><span>Đo cùng lúc</span></div>
   <button class="the" id="cXem"><b>Kiểm tra, sửa số</b><small id="cXemS"></small></button>
   <button class="the" id="gui"><b>Gửi về Drive</b><small id="vGui"></small></button>
@@ -132,7 +135,7 @@ dialog .vua{width:100%;min-height:48px;margin-top:8px;background:#dcefdc;color:#
   <button id="cKhac">Cài đặt, file dự phòng</button>
 </section>
 <section class="man" id="mDo" hidden>
-  <header class="tren"><button class="lui">‹ Trang chủ</button><button class="giua" id="bHang"></button><button id="bBang">Bảng</button></header>
+  <header id="dau"><button class="lui">‹<small>Trang chủ</small></button><button class="chon" id="bLo"><small>Lô</small><b id="vLo"></b></button><button class="chon" id="bHang"><small>Hàng</small><b id="vHang"></b></button><button id="bBang">Bảng<small>xem, sửa</small></button></header>
   <div id="tab" hidden></div>
   <div id="o">
     <button id="oC"><small>Cây số</small><b id="vCay"></b></button>
@@ -225,7 +228,7 @@ function moSua(g,k){
   const [x,y,l]=hang().t[k];sua=k;loai=l||'';d=x==null?'':vn(x);h=vn(y);tin('Đang sửa hàng '+g+', cây '+k);ve();
 }
 function dangDo(){
-  if(d!==''||h!==''||loai||sua!=null){tin(man!=='do'?'Còn cây gõ dở chưa lưu. Bấm Đo tiếp để lưu':sua!=null?'Đang sửa cây '+sua+', bấm Lưu trước':'Cây này chưa lưu, bấm Lưu hoặc xóa số'+(loai?', bỏ chọn '+LOAI[loai]:''),true);return true}
+  if(d!==''||h!==''||loai||sua!=null){tin(man!=='do'?'Còn cây gõ dở chưa lưu. Bấm Nhập số đo để lưu':sua!=null?'Đang sửa cây '+sua+', bấm Lưu trước':'Cây này chưa lưu, bấm Lưu hoặc xóa số'+(loai?', bỏ chọn '+LOAI[loai]:''),true);return true}
   return false;
 }
 const goDo=x=>!!x&&!!(x.d||x.h||x.loai), hangKia=()=>db.hai?db.hai.hang.filter((_,i)=>i!==db.hai.k):[];
@@ -239,14 +242,14 @@ function ve(){
   const r=hang(),H=r&&db.hai,n=tong();
   // Trang chủ
   $('cTen').textContent=db.ten||'';
-  $('cTiepT').textContent=r?(n?'Đo tiếp':'Bắt đầu đo'):'Bắt đầu đo';
+  $('cTiepT').textContent='Nhập số đo';
   $('cTiepS').textContent=!r?'Chọn lô và hàng':'Lô '+db.cur.lo+', hàng '+(H?H.hang.map((g,i)=>i===H.k?db.cur.hang:g).join(', '):db.cur.hang+(r.n?', cây '+(sua??r.n):''));
   const cl=Object.keys(db.lo).filter(dem).length;$('cXemS').textContent=n?n+' cây, '+cl+' lô':'Chưa có cây nào';
   $('vGui').textContent=!n?'Chưa có số':daGui()?'Đã gửi đủ lúc '+db.gui.luc:'Có số chưa gửi';
   [...$('cSo').querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',i+1===(H?H.hang.length:1)));
   // Nhập số
   $('mDo').className='man'+(H&&H.k?' hang'+(H.k+1):'');
-  $('bHang').textContent=!r?'Chọn lô':'Lô '+db.cur.lo+(H?'':', hàng '+db.cur.hang);
+  $('vLo').textContent=db.cur.lo||'Chọn';$('vHang').textContent=r?db.cur.hang:'–';$('bHang').hidden=!!H;
   $('tab').hidden=!H;$('tab').replaceChildren();
   if(H){
     if(sua==null)H.hang[H.k]=db.cur.hang;
@@ -438,6 +441,7 @@ for(const n of [1,2,3]){
     datSoHang(n);if((db.hai?db.hai.hang.length:1)===n)tin(n===1?'Đo 1 hàng':'Đo hàng '+db.hai.hang.join(', ')+'. Vào đo, bấm tên hàng để đổi qua lại');
   };
 }
+function sangLo(l,n){xoaO();db.cur.lo=l;db.cur.hang=n;if(db.hai)db.hai=moHai(n,db.hai.hang.length);sang('do');sangHang(n);tin('Lô '+l+', hàng '+n)}
 function sangHang(n){
   if(hangKia().includes(n)){chuyen(db.hai.hang.indexOf(n));return}
   xoaO();db.cur.hang=n;const r=hang(),c=Object.keys(r.t).length;luuMay();
@@ -479,28 +483,24 @@ function moLo(){
   if(dangDoHet())return;
   const ls=Object.keys(db.lo).sort(xep);
   moHop('Chọn lô',ls.length?'Bấm vào lô sắp đo.':'Gõ tên các lô một lần, cách nhau bằng dấu phẩy. Ví dụ: 80, 81, E18',{
-    chon:ls.map(l=>({t:l,s:dem(l)+' cây',on:l===db.cur.lo,f:()=>moHang(l)})),
+    chon:ls.map(l=>({t:l,s:dem(l)+' cây',on:l===db.cur.lo,f:()=>{const hs=hangCo(l);sangLo(l,hs.length?hs[hs.length-1]:1)}})),
     nhap:{goi:'Tên lô mới'},ok:'Thêm lô',
     xong:v=>{
       const m=[...new Set(v.split(/[,;\n]/).map(s=>s.trim().toUpperCase()).filter(Boolean))];if(!m.length||!m.every(l=>TEN_LO.test(l)))return false;
       for(const l of m)if(!Object.hasOwn(db.lo,l))db.lo[l]={};
-      luuMay();if(m.length===1){setTimeout(()=>moHang(m[0]));return true}
+      luuMay();if(m.length===1){sangLo(m[0],1);return true}
       moLo();return false;
     }});
 }
-// moi: tên lô vừa chọn ở Trang chủ. Không có moi là đổi hàng ngay trong lô đang đo.
-function moHang(moi){
+function moHang(){
+  if(!db.cur.lo){moLo();return}
   if(dangDo())return;
-  const l=moi||db.cur.lo,L=db.lo[l],hs=hangCo(l);
-  const den=n=>{
-    if(moi){db.cur.lo=l;db.cur.hang=n;if(db.hai)db.hai=moHai(n,db.hai.hang.length);xoaO();sang('do')}
-    sangHang(n);
-  };
-  moHop('Lô '+l+', hàng mấy?',hs.length?'Bấm hàng đang đo dở, hoặc gõ số hàng khác.':'Gõ số hàng sắp đo.',{ve:moi?moLo:null,
-    chon:hs.map(k=>({t:k,s:Object.keys(L[k].t).length+' cây',on:l===db.cur.lo&&k===db.cur.hang,f:()=>den(k)})),
-    nhap:{goi:'Số hàng',so:1},ok:'Đo hàng này',xong:v=>{const n=nguyen(v);if(!n)return false;den(n);return true}});
+  const L=db.lo[db.cur.lo],hs=hangCo(db.cur.lo);
+  moHop('Hàng của lô '+db.cur.lo,hs.length?'Bấm hàng đã đo, hoặc gõ số hàng khác.':'Gõ số hàng sắp đo.',{
+    chon:hs.map(k=>({t:k,s:Object.keys(L[k].t).length+' cây',on:k===db.cur.hang,f:()=>sangHang(k)})),
+    nhap:{goi:'Số hàng',so:1},ok:'Đến hàng này',xong:v=>{const n=nguyen(v);if(!n)return false;sangHang(n);return true}});
 }
-$('cLo').onclick=moLo;
+$('bLo').onclick=moLo;
 $('cTiep').onclick=()=>{if(db.cur.lo)sang('do');else moLo()};
 $('bHang').onclick=()=>{if(sua!=null)doiCay();else moHang()};
 $('bBang').onclick=()=>{if(sua!=null){dangDo();return}if(!tong()){tin('Chưa có cây nào để xem',true);return}moXem(db.cur.lo)};
