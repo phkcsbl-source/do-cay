@@ -56,6 +56,8 @@ dialog .do{width:100%;min-height:48px;margin-top:18px;background:#fff;color:#b91
 #chon{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 #chon button{background:#e7ece4;padding:10px 4px;min-height:56px;font-size:20px;font-weight:700;overflow-wrap:anywhere}
 #chon button.on{background:#14532d;color:#fff}
+#hO{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#hO label{font-size:15px;color:#46554a}
 #chon small{display:block;font-size:13px;font-weight:400}
 </style>
 </head>
@@ -85,7 +87,7 @@ dialog .do{width:100%;min-height:48px;margin-top:18px;background:#fff;color:#b91
 <dialog id="hop">
   <h2 id="hT"></h2><p id="hP"></p>
   <div id="chon"></div>
-  <form id="hF"><input id="hI" autocomplete="off" aria-labelledby="hT"><button class="chinh" id="hOk"></button></form>
+  <form id="hF"><div id="hO"></div><input id="hI" autocomplete="off" aria-labelledby="hT"><button class="chinh" id="hOk"></button></form>
   <div id="hNut"></div>
   <button class="nhe" id="hDong">Đóng</button>
 </dialog>
@@ -148,7 +150,7 @@ function ve(){
   $('luu').textContent=xacNhan?'Đúng rồi, vẫn lưu':o==='D'&&h===''?'Tiếp: H':sua!=null?'Lưu sửa cây '+sua:'Lưu, sang cây kế';
   $('luu').className=xacNhan?'canh':'';
   $('bBo').textContent=sua!=null?'Xóa cây '+sua:'Không có cây';
-  $('bHuong').textContent=sua!=null?'Đổi số cây':db.lui?'Số cây: lùi ▼':'Số cây: tăng ▲';
+  $('bHuong').textContent=sua!=null?'Đổi lô, hàng, cây':db.lui?'Số cây: lùi ▼':'Số cây: tăng ▲';
   $('bHet').textContent=sua!=null?'Thôi, không sửa':'Hết hàng';
   $('vGui').textContent=!tong()?'chưa có số':daGui()?'đã gửi '+db.gui.luc:'chưa gửi';
   const ds=$('ds');ds.replaceChildren();
@@ -212,15 +214,37 @@ $('bBo').onclick=()=>{
   if(hetCay(r))return;
   const k=r.n;ke(r,k);luuMay();tin('Bỏ qua cây '+k);ve();
 };
+// Sửa chỗ ghi của số đo: một cây (l,g,k), cả hàng (l,g) hoặc cả lô (l). Không bao giờ ghi đè cây đã có.
+let dsLo=null;
+function doiCho(l,g,k){
+  const o3=[{nhan:'Lô',gt:l}];if(g)o3.push({nhan:'Hàng',gt:g,so:1});if(k)o3.push({nhan:'Cây',gt:k,so:1});
+  let moi=null;
+  moHop(k?'Sửa chỗ ghi của cây '+k:g?'Sửa lô, số hàng của hàng '+g:'Sửa tên lô '+l,'Sửa ô bị ghi sai rồi bấm Đổi. Vanh và H giữ nguyên.',{o3,ok:'Đổi',xong:()=>{
+    const v=[...$('hO').querySelectorAll('input')].map(i=>i.value.trim()),l2=v[0].toUpperCase(),g2=g?nguyen(v[1]):null,k2=k?nguyen(v[2]):null;
+    const bao=s=>{$('hP').textContent=s;return false};
+    if(!TEN_LO.test(l2))return bao('Tên lô chưa đúng.');
+    if(g&&!g2||k&&!k2)return bao('Số hàng, số cây phải từ 1 đến 999.');
+    if(l2===l&&(!g||g2===g)&&(!k||k2===k))return true;
+    if(!Object.hasOwn(db.lo,l2)&&moi!==l2){moi=l2;return bao('Lô '+l2+' chưa có trong danh sách. Đúng tên thì bấm Đổi lần nữa để tạo lô.')}
+    const A=db.lo[l],B=db.lo[l2]||{},hs=(g?[g]:Object.keys(A).map(Number)).filter(x=>Object.keys(A[x].t).length);
+    const cac=hs.map(x=>({x,y:g?g2:x,ks:k?[k]:Object.keys(A[x].t).map(Number)}));
+    for(const c of cac){const tr=c.ks.filter(z=>B[c.y]&&B[c.y].t[k?k2:z]);if(tr.length)return bao('Lô '+l2+', hàng '+c.y+' đã có cây '+(k?k2:tr.slice(0,5).join(', ')+(tr.length>5?'…':''))+'. Không đổi để khỏi ghi đè.')}
+    db.lo[l2]=B;let n=0;
+    for(const c of cac){
+      const r=A[c.x],cu=B[c.y],trong=!cu||!Object.keys(cu.t).length,R=B[c.y]=trong?{n:k?k2:r.n,t:{}}:cu;
+      for(const z of c.ks){R.t[k?k2:z]=r.t[z];delete r.t[z];n++}
+      if(R.n&&R.t[R.n])ke(R,R.n);
+      if(!k)delete A[c.x];
+    }
+    doi();xoaO();
+    if(!k&&db.cur.lo===l&&(!g||db.cur.hang===g)){db.cur.lo=l2;if(g)db.cur.hang=g2}
+    if(db.cur.lo!==l&&dsLo&&!dsLo.includes(l)&&!dem(l))delete db.lo[l];
+    luuMay();tin('Đã chuyển '+n+' cây sang lô '+l2+(g?', hàng '+g2:'')+(k?', cây '+k2:''));ve();return true}});
+}
 function doiCay(){
-  const r=hang(),k=sua;
-  moHop('Đổi cây '+k+' thành cây số','Vanh và H giữ nguyên, chỉ đổi số cây.',{nhap:{goi:'Số cây đúng',so:1},ok:'Đổi số cây',xong:v=>{
-    const m=nguyen(v);if(!m)return false;
-    if(r.t[m]){$('hP').textContent='Cây '+m+' đã có số liệu, không đổi được.';return false}
-    const [x,y]=r.t[k],xong=d===(x==null?'':vn(x))&&h===vn(y);
-    r.t[m]=r.t[k];delete r.t[k];if(r.n===m)ke(r,m);doi();
-    if(xong)xoaO();else sua=m;
-    luuMay();tin('Đã đổi cây '+k+' thành cây '+m+(xong?'':', bấm Lưu để lưu số mới'));ve();return true}});
+  const [x,y]=hang().t[sua];
+  if(d!==(x==null?'':vn(x))||h!==vn(y)){tin('Bấm Lưu sửa cây '+sua+' trước, rồi mới đổi lô, hàng, cây',true);return}
+  doiCho(db.cur.lo,db.cur.hang,sua);
 }
 function hoiLui(){
   moHop('Đi lùi từ cây số mấy?','Hàng '+db.cur.hang+'. Gõ số của cây đầu tiên sắp đo, máy sẽ tự giảm dần: 30, 29, 28…',{nhap:{goi:'Ví dụ: 30',so:1},ok:'Bắt đầu',
@@ -251,18 +275,19 @@ $('bHet').onclick=()=>{
   sangHang(db.cur.hang+1);
 };
 
-function moHop(t,p,{chon=[],nhap=null,ok='',xong=null,nut=[]}){
+function moHop(t,p,{chon=[],o3=[],nhap=null,ok='',xong=null,nut=[]}){
   $('hT').textContent=t;$('hP').textContent=p;$('chon').replaceChildren();$('hNut').replaceChildren();
   for(const c of chon){
     const b=document.createElement('button');b.textContent=c.t;if(c.on)b.className='on';
     const s=document.createElement('small');s.textContent=c.s;b.append(s);b.onclick=()=>{$('hop').close();c.f()};$('chon').append(b);
   }
+  $('hO').replaceChildren(...o3.map(c=>{const l=document.createElement('label'),i=document.createElement('input');l.textContent=c.nhan;i.value=c.gt;i.autocomplete='off';i.inputMode=c.so?'numeric':'text';l.append(i);return l}));
   $('hI').hidden=!nhap;$('hI').value='';$('hOk').hidden=!ok;$('hOk').textContent=ok;
   if(nhap){$('hI').placeholder=nhap.goi;$('hI').inputMode=nhap.so?'numeric':'text'}
   hOK=xong;
   for(const c of nut){const b=document.createElement('button');b.className=c.c;b.textContent=c.t;b.onclick=c.f;$('hNut').append(b)}
   if(!$('hop').open)$('hop').showModal();
-  if(document.activeElement===$('hI'))$('hI').blur();
+  if(document.activeElement.tagName==='INPUT')document.activeElement.blur();
 }
 $('hF').onsubmit=e=>{e.preventDefault();if(hOK&&hOK($('hI').value.trim()))$('hop').close()};
 $('hDong').onclick=()=>$('hop').close();
@@ -327,13 +352,9 @@ $('nhap').onclick=()=>{
 };
 function suaHang(g){
   const L=db.lo[db.cur.lo],t=L[g].t;
-  moHop('Lô '+db.cur.lo+', hàng '+g,'Bấm vào cây cần sửa số đo hoặc đổi số cây. Số nhỏ là vanh và H.',{
+  moHop('Lô '+db.cur.lo+', hàng '+g,'Bấm vào cây cần sửa. Số nhỏ là vanh và H.',{
     chon:Object.keys(t).map(Number).sort((a,b)=>a-b).map(k=>({t:k,s:vn(t[k][0])+' | '+vn(t[k][1]),f:()=>moSua(g,k)})),
-    nut:[{c:'nhe',t:'Ghi nhầm số hàng: đổi hàng '+g,f:()=>moHop('Đổi hàng '+g+' thành','Chuyển cả '+Object.keys(t).length+' cây sang số hàng mới.',{
-      nhap:{goi:'Số hàng đúng',so:1},ok:'Đổi số hàng',xong:v=>{
-        const n=nguyen(v);if(!n)return false;
-        if(L[n]&&Object.keys(L[n].t).length){$('hP').textContent='Hàng '+n+' đã có số liệu, không đổi được.';return false}
-        L[n]=L[g];delete L[g];if(db.cur.hang===g)db.cur.hang=n;doi();luuMay();tin('Đã đổi hàng '+g+' thành hàng '+n);ve();return true}})}]});
+    nut:[{c:'nhe',t:'Ghi nhầm lô hoặc số hàng: đổi cả hàng '+g,f:()=>doiCho(db.cur.lo,g)}]});
 }
 $('bSua').onclick=()=>{
   if(!db.cur.lo){tin('Chọn lô trước',true);return}
@@ -342,7 +363,7 @@ $('bSua').onclick=()=>{
   if(!hs.length){tin('Lô '+l+' chưa có cây nào để sửa',true);return}
   moHop('Sửa lô '+l,'Chọn hàng có cây ghi sai. Sửa lô khác thì đổi lô trước.',{
     chon:hs.map(k=>({t:'H'+k,s:Object.keys(L[k].t).length+' cây',on:k===db.cur.hang,f:()=>suaHang(k)})),
-    nut:[{c:'nhe',t:'Lưu file dự phòng vào máy',f:()=>taiVe(tep())},
+    nut:[{c:'nhe',t:'Ghi nhầm lô: đổi cả lô '+l,f:()=>doiCho(l)},{c:'nhe',t:'Lưu file dự phòng vào máy',f:()=>taiVe(tep())},
       {c:'do',t:'Xóa số liệu lô '+l+' trên máy',f:()=>{hoi('Xóa '+dem(l)+' cây của lô '+l+'?',(daGui()?'':'SỐ LIỆU CHƯA GỬI. ')+'Xóa rồi không lấy lại được. Gõ lại tên lô để xóa.','Xóa hẳn',null);xoaLo(l)}}]});
 };
 function moGui(){
@@ -398,6 +419,7 @@ if(!db.vanh){
 }
 // Danh sách lô lấy từ sheet KK_LO, nằm ở lo.json. Chỉ thêm lô còn thiếu, không đụng số liệu đã nhập.
 fetch('lo.json').then(r=>r.ok?r.json():[]).then(a=>{
+  if(a.length)dsLo=a;
   const m=a.filter(l=>!Object.hasOwn(db.lo,l));if(!m.length)return;
   for(const l of m)db.lo[l]={};
   luuMay();ve();
