@@ -123,9 +123,12 @@ dialog .vua{width:100%;min-height:48px;margin-top:8px;background:#dcefdc;color:#
 #xChon select{min-height:48px;min-width:0;width:100%;font:inherit;font-size:18px;font-weight:700;color:#14532d;background:#dcefdc;border:1px solid #15803d;border-radius:10px;padding:0 6px}
 
 #chon small{display:block;font-size:13px;font-weight:400}
-/* Nút viền đậm, có gờ dưới; đang bấm thì lún xuống và sẫm lại */
-button:not(#ds button):not(#o button){border:2px solid #33443a;box-shadow:0 3px 0 #33443a;transition:transform .05s,box-shadow .05s}
-button:not(#ds button):not(#o button):active{transform:translateY(3px);box-shadow:0 0 0 #33443a;filter:brightness(.82)}
+/* Riêng Hố trống có viền đậm và gờ dưới. Các nút khác giữ kiểu thường, chỉ sẫm và lún nhẹ lúc ấn */
+#phu #bHo{border:2px solid #33443a;box-shadow:0 3px 0 #33443a}
+#phu #bHo:active{transform:translateY(3px);box-shadow:0 0 0 #33443a;background:#facc15;filter:brightness(.82)}
+button:not(#ds button):not(#o button):not(#bHo):active{transform:scale(.96);filter:brightness(.78)}
+button{transition:transform .2s,filter .2s}
+button:active{transition:none} /* bấm nhanh vẫn kịp thấy nút sẫm lại */
 #o button:active,#ds button:active{filter:brightness(.88)}
 #phim{gap:7px 6px}
 #phim button{line-height:1;padding:0}
@@ -192,7 +195,7 @@ button:not(#ds button):not(#o button):active{transform:translateY(3px);box-shado
 <script>
 'use strict';
 const $=i=>document.getElementById(i), KHOA='do-cay-v1';
-const BAN=23; // cùng số với KHO trong sw.js
+const BAN=24; // cùng số với KHO trong sw.js
 const MIN_V=15,MAX_V=140,MAX_H=15,CUT=2;
 // db.lo[tên lô][số hàng] = {n: cây kế tiếp, t: {số cây: [vanh,H,loại]}}; loại: 'C' cụt đọt, 'K' khô, không có là bình thường. Biến d và ô oD giữ vanh (cm); db.vanh=1: số đã là vanh
 let db={lo:{},cur:{lo:null,hang:1}}, d='',h='',loai='',o='D',sua=null,xacNhan=false,hOK=null,quay=null,nhay=false,cg='',man='chu'; // cg: số cây đang gõ ở ô Cây; man: màn hình đang mở
