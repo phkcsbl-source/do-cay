@@ -149,6 +149,21 @@ button:active{transition:none} /* bấm nhanh vẫn kịp thấy nút sẫm lạ
 #phu.sua #bBo,#phu.sua #bHuong,#phu.sua #bHet{font-size:13px;line-height:1.05;padding:0 2px}
 #ds{min-height:58px}
 @media(max-height:590px){#ds{min-height:29px}#phim button{font-size:24px}#phu.sua #bBo,#phu.sua #bHuong,#phu.sua #bHet{font-size:12px;line-height:1;padding:0 2px}}
+/* Nhường chỗ cho khung danh sách cây: phần trên gọn lại, dòng thông báo chỉ hiện khi có chữ */
+#mDo{gap:5px}
+#dau button{min-height:40px;padding:1px 8px}
+#dau .chon{display:flex;align-items:center;justify-content:center;gap:7px}
+#dau .chon small{font-size:15px}
+#dau .chon b{min-width:0}
+#tab button{min-height:40px;padding:0 4px 2px}
+#tab b{font-size:17px;line-height:1.1}
+#tab small{line-height:1.1}
+#o button{min-height:0;padding:0 9px 1px}
+#o small{display:block;font-size:13px;line-height:1.15}
+#o b{font-size:25px;line-height:1.15;min-height:29px}
+#tin{margin-top:-29px;min-height:24px;padding:1px 8px;position:relative;z-index:1;pointer-events:none;background:#dcefdc;border-radius:0 0 10px 10px}
+#tin.canh{background:#ffe2b8;color:#7a3d06}
+#tin:empty{display:none}
 </style>
 </head>
 <body>
@@ -170,8 +185,8 @@ button:active{transition:none} /* bấm nhanh vẫn kịp thấy nút sẫm lạ
     <button id="oD"><small>Vanh (cm)</small><b id="vD"></b></button>
     <button id="oH"><small>H (m)</small><b id="vH"></b></button>
   </div>
-  <div class="tin" id="tin" role="status"></div>
   <div id="ds"></div>
+  <div class="tin" id="tin" role="status"></div>
   <div id="phu"><button class="loai" id="bCut">Cụt đọt</button><button class="loai" id="bKho">Cây khô</button><button id="bHo">Hố trống</button><button id="bBo"></button><button id="bHuong"></button><button id="bHet"></button></div>
   <div id="phim"></div>
   <button id="luu"></button>
@@ -195,7 +210,7 @@ button:active{transition:none} /* bấm nhanh vẫn kịp thấy nút sẫm lạ
 <script>
 'use strict';
 const $=i=>document.getElementById(i), KHOA='do-cay-v1';
-const BAN=24; // cùng số với KHO trong sw.js
+const BAN=25; // cùng số với KHO trong sw.js
 const MIN_V=15,MAX_V=140,MAX_H=15,CUT=2;
 // db.lo[tên lô][số hàng] = {n: cây kế tiếp, t: {số cây: [vanh,H,loại]}}; loại: 'C' cụt đọt, 'K' khô, không có là bình thường. Biến d và ô oD giữ vanh (cm); db.vanh=1: số đã là vanh
 let db={lo:{},cur:{lo:null,hang:1}}, d='',h='',loai='',o='D',sua=null,xacNhan=false,hOK=null,quay=null,nhay=false,cg='',man='chu'; // cg: số cây đang gõ ở ô Cây; man: màn hình đang mở
@@ -231,7 +246,8 @@ function hang(){
 const huong=r=>r&&r.lui!=null?r.lui:!!db.lui;
 function ke(r,k){do{k+=huong(r)?-1:1}while(k>0&&r.t[k]);r.n=Math.max(k,0)}
 const hetCay=r=>{if(sua!=null||r.n>0)return false;tin('Đã tới cây 1. Bấm ô Cây để gõ số khác, hoặc đổi hàng',true);return true};
-function tin(s,canh){for(const i of ['tin','cTin','xP']){$(i).textContent=s||'';$(i).className=canh?'tin canh':'tin'}}
+let tinHen=0; // ở màn hình nhập, thông báo thường tự ẩn sau 4 giây để thấy hết danh sách; cảnh báo thì ở lại
+function tin(s,canh){clearTimeout(tinHen);for(const i of ['tin','cTin','xP']){$(i).textContent=s||'';$(i).className=canh?'tin canh':'tin'}if(s&&!canh)tinHen=setTimeout(()=>{$('tin').textContent=''},4000)}
 // Ba màn hình: chu (Trang chủ), do (Nhập số), xem (Kiểm tra). Mỗi lần vào thêm một bước lịch sử, để nút lùi của điện thoại về màn hình trước.
 function hien(m){man=m;$('mChu').hidden=m!=='chu';$('mDo').hidden=m!=='do';$('mXem').hidden=m!=='xem';tin('');ve();if(m==='chu')setTimeout(doiBan,0)}
 function sang(m){if(man===m)return;history.pushState({man:m},'');hien(m)}
