@@ -192,6 +192,7 @@ button:not(#ds button):not(#o button):active{transform:translateY(3px);box-shado
 <script>
 'use strict';
 const $=i=>document.getElementById(i), KHOA='do-cay-v1';
+const BAN=23; // cùng số với KHO trong sw.js
 const MIN_V=15,MAX_V=140,MAX_H=15,CUT=2;
 // db.lo[tên lô][số hàng] = {n: cây kế tiếp, t: {số cây: [vanh,H,loại]}}; loại: 'C' cụt đọt, 'K' khô, không có là bình thường. Biến d và ô oD giữ vanh (cm); db.vanh=1: số đã là vanh
 let db={lo:{},cur:{lo:null,hang:1}}, d='',h='',loai='',o='D',sua=null,xacNhan=false,hOK=null,quay=null,nhay=false,cg='',man='chu'; // cg: số cây đang gõ ở ô Cây; man: màn hình đang mở
@@ -229,7 +230,7 @@ function ke(r,k){do{k+=huong(r)?-1:1}while(k>0&&r.t[k]);r.n=Math.max(k,0)}
 const hetCay=r=>{if(sua!=null||r.n>0)return false;tin('Đã tới cây 1. Bấm ô Cây để gõ số khác, hoặc đổi hàng',true);return true};
 function tin(s,canh){for(const i of ['tin','cTin','xP']){$(i).textContent=s||'';$(i).className=canh?'tin canh':'tin'}}
 // Ba màn hình: chu (Trang chủ), do (Nhập số), xem (Kiểm tra). Mỗi lần vào thêm một bước lịch sử, để nút lùi của điện thoại về màn hình trước.
-function hien(m){man=m;$('mChu').hidden=m!=='chu';$('mDo').hidden=m!=='do';$('mXem').hidden=m!=='xem';tin('');ve()}
+function hien(m){man=m;$('mChu').hidden=m!=='chu';$('mDo').hidden=m!=='do';$('mXem').hidden=m!=='xem';tin('');ve();if(m==='chu')setTimeout(doiBan,0)}
 function sang(m){if(man===m)return;history.pushState({man:m},'');hien(m)}
 function luiVe(){
   if(man==='xem'&&conSua())return;
@@ -266,7 +267,7 @@ function dangDoHet(){
 function ve(){
   const r=hang(),H=r&&db.hai,n=tong();
   // Trang chủ
-  $('cTen').textContent=db.ten||'';
+  $('cTen').textContent=(db.ten?db.ten+' · ':'')+'Bản '+BAN;
   $('cTiepT').textContent='Nhập số đo';
   $('cTiepS').textContent=!r?'Chọn lô và hàng':'Lô '+db.cur.lo+', hàng '+(H?H.hang.map((g,i)=>i===H.k?db.cur.hang:g).join(', '):db.cur.hang+(r.n?', cây '+(sua??r.n):''));
   const cl=Object.keys(db.lo).filter(dem).length;$('cXemS').textContent=n?n+' cây, '+cl+' lô':'Chưa có cây nào';
@@ -738,6 +739,14 @@ fetch('lo.json').then(r=>r.ok?r.json():[]).then(a=>{
   for(const l of m)db.lo[l]={};
   luuMay();ve();
 }).catch(()=>{});
+// Có bản mới thì tự đổi, nhưng chỉ khi đang ở Trang chủ và không mở bảng nào, để không mất số đang gõ.
+let coMoi=false;
+function doiBan(){if(coMoi&&man==='chu'&&!$('hop').open){coMoi=false;location.reload()}}
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+  if(navigator.serviceWorker.controller)navigator.serviceWorker.addEventListener('controllerchange',()=>{coMoi=true;doiBan()});
+  $('hop').addEventListener('close',()=>setTimeout(doiBan,0));
+  addEventListener('visibilitychange',()=>{if(!document.hidden)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})});
+}
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{if(man==='chu'&&!$('tin').textContent)tin('Sẵn sàng dùng không cần mạng')}).catch(()=>tin('Chưa dùng được khi mất mạng, mở lại lúc có mạng',true));
 ve();
 </script>
