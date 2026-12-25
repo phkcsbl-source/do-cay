@@ -123,6 +123,29 @@ dialog .vua{width:100%;min-height:48px;margin-top:8px;background:#dcefdc;color:#
 #xChon select{min-height:48px;min-width:0;width:100%;font:inherit;font-size:18px;font-weight:700;color:#14532d;background:#dcefdc;border:1px solid #15803d;border-radius:10px;padding:0 6px}
 
 #chon small{display:block;font-size:13px;font-weight:400}
+/* Nút viền đậm, có gờ dưới; đang bấm thì lún xuống và sẫm lại */
+button:not(#ds button):not(#o button){border:2px solid #33443a;box-shadow:0 3px 0 #33443a;transition:transform .05s,box-shadow .05s}
+button:not(#ds button):not(#o button):active{transform:translateY(3px);box-shadow:0 0 0 #33443a;filter:brightness(.82)}
+#o button:active,#ds button:active{filter:brightness(.88)}
+#phim{gap:8px 6px}
+#phim button{line-height:1;padding:0}
+#luu{margin-bottom:3px}
+/* Hố trống: nút to ở giữa, cao hai hàng */
+#phu{grid-template-columns:1fr 1.7fr 1fr;grid-template-rows:repeat(2,clamp(33px,6.2vh,46px));gap:7px 8px;margin-bottom:3px}
+#phu button{grid-column:auto;min-height:0}
+#phu #bCut{grid-area:1/1}
+#phu #bKho{grid-area:2/1}
+#phu #bHo{grid-area:1/2/3/3;background:#facc15;color:#17211a;font-size:25px;font-weight:800}
+#phu #bHuong{grid-area:1/3/3/4;white-space:normal;font-size:17px}
+#phu.sua{grid-template-columns:repeat(6,1fr)}
+#phu.sua #bCut{grid-area:1/1/2/4}
+#phu.sua #bKho{grid-area:1/4/2/7}
+#phu.sua #bBo{grid-area:2/1/3/3}
+#phu.sua #bHuong{grid-area:2/3/3/5}
+#phu.sua #bHet{grid-area:2/5/3/7}
+#phu.sua #bBo,#phu.sua #bHuong,#phu.sua #bHet{font-size:13px;line-height:1.05;padding:0 2px}
+#ds{min-height:58px}
+@media(max-height:590px){#ds{min-height:29px}}
 </style>
 </head>
 <body>
@@ -357,6 +380,7 @@ $('bBo').onclick=()=>{
   }
 };
 // Hố trống: số cây này không có cây, bỏ qua và sang số kế tiếp. Không ghi gì vào số liệu.
+document.addEventListener('touchstart',()=>{},{passive:true}); // iPhone cần dòng này thì nút mới hiện lún khi bấm
 $('bHo').onclick=()=>{
   const r=hang();if(!r){tin('Chọn lô trước',true);return}
   if(dangDo()||hetCay(r))return;
