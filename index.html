@@ -59,9 +59,11 @@ button:focus-visible,input:focus-visible{outline:3px solid #1d4ed8;outline-offse
 #ds button{width:100%;display:grid;grid-template-columns:1fr 1fr 1fr 1.1fr;align-items:center;height:29px;padding:0 12px;text-align:left;font-size:17px;font-variant-numeric:tabular-nums;border-radius:0;border-bottom:1px solid #dfe6dc}
 #ds button.sua{background:#ffe2b8}
 #ds p{margin:24px 8px;text-align:center;color:#46554a}
-#phu{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-#phu button{grid-column:span 2}
-#phu.sua .loai{grid-column:span 3}
+#phu{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+#phu button{grid-column:span 3;min-width:0;white-space:nowrap}
+#phu.sua button{grid-column:span 4;white-space:normal}
+#phu #bHo{background:#e7ece4;border-color:#46554a}
+#phu.sua .loai{grid-column:span 6}
 #phu .loai[aria-pressed=true]{background:#b45309;border-color:#b45309;color:#fff}
 #phu button{min-height:40px;padding:2px 4px;font-size:15px;line-height:1.15;font-weight:600;border:1px solid #b9c5b6}
 #phim{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
@@ -144,7 +146,7 @@ dialog .vua{width:100%;min-height:48px;margin-top:8px;background:#dcefdc;color:#
   </div>
   <div class="tin" id="tin" role="status"></div>
   <div id="ds"></div>
-  <div id="phu"><button class="loai" id="bCut">Cụt đọt</button><button class="loai" id="bKho">Cây khô</button><button id="bBo"></button><button id="bHuong"></button><button id="bHet"></button></div>
+  <div id="phu"><button class="loai" id="bCut">Cụt đọt</button><button class="loai" id="bKho">Cây khô</button><button id="bHo">Hố trống</button><button id="bBo"></button><button id="bHuong"></button><button id="bHet"></button></div>
   <div id="phim"></div>
   <button id="luu"></button>
 </section>
@@ -266,7 +268,7 @@ function ve(){
   $('luu').className=xacNhan&&o!=='C'?'canh':'';
   $('bCut').setAttribute('aria-pressed',loai==='C');$('bKho').setAttribute('aria-pressed',loai==='K');
   $('phu').className=sua!=null?'sua':'';$('bBo').textContent='Xóa cây '+sua;
-  $('bBo').hidden=$('bHet').hidden=sua==null;
+  $('bBo').hidden=$('bHet').hidden=sua==null;$('bHo').hidden=sua!=null;
   $('bHuong').textContent=sua!=null?'Đổi lô, hàng, cây':huong(r)?'Số lùi ▼':'Số tăng ▲';
   $('bHet').textContent='Thôi, không sửa';
   if(man!=='do')return;
@@ -353,9 +355,14 @@ $('bBo').onclick=()=>{
   if(sua!=null){
     const k=sua;hoi('Xóa cây '+k+'?','Số đo của cây này sẽ mất.','Xóa cây '+k,()=>{delete r.t[k];doi();xoaO();luuMay();tin('Đã xóa cây '+k);ve();return true});return;
   }
-  if(dangDo())return;
-  if(hetCay(r))return;
-  const k=r.n;ke(r,k);luuMay();tin('Bỏ qua cây '+k);ve();
+};
+// Hố trống: số cây này không có cây, bỏ qua và sang số kế tiếp. Không ghi gì vào số liệu.
+$('bHo').onclick=()=>{
+  const r=hang();if(!r){tin('Chọn lô trước',true);return}
+  if(dangDo()||hetCay(r))return;
+  if(o==='C'){o='D';cg=''}
+  const k=r.n;ke(r,k);luuMay();tin('Cây '+k+' là hố trống. '+(r.n?'Sang cây '+r.n:'Đã tới đầu hàng'));ve();
+  if(navigator.vibrate)navigator.vibrate(30);
 };
 // Sửa chỗ ghi của số đo: một cây (l,g,k), cả hàng (l,g) hoặc cả lô (l). Không bao giờ ghi đè cây đã có.
 let dsLo=null;
